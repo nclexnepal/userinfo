@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NCLEX Nepal Pathways</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, warm, clear — a career counsellor with a boarding pass in hand.
+   IDEA: a flight-route map: Kathmandu at the centre, every pathway a flight with stops, fees and timings.
+   PICTURE: a 3D dotted globe with live flight arcs; a nurse walks the route step by step as you scroll.
+   COLOUR and TYPE: night navy field, logo green #65B650 and logo blue #2E6BB7 in balance, sky cyan accent; Barlow Condensed + Barlow.
+   LAYOUT: full-bleed hero globe with pathway tickets, sticky pathway switch, journey road, deep-dive bands, why-us, branches. */
+:root{color-scheme:dark;--bg:#061430;--bg2:#0a1d44;--bg3:#0e2654;--ink:#eef4ff;--mute:#a7b9da;--line:rgba(140,180,255,.16);--panel:rgba(255,255,255,.045);--green:#65B650;--green2:#8fd673;--blue:#2E6BB7;--blue2:#5aa2ee;--cyan:#3fb8e6;--warn:#ff8a7a;--grad:linear-gradient(120deg,#65B650,#2E6BB7);--r:18px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:.2px}
+h2{font-size:clamp(34px,4.6vw,52px)}h3{font-size:24px}p{margin:0}
+.band{padding:clamp(56px,7vw,110px) max(5vw,16px);position:relative}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);font-size:17px;max-width:64ch;margin-top:14px}
+.fine{color:var(--mute);font-size:13px;margin-top:22px}
+i[data-lucide],svg.lucide{width:1em;height:1em;stroke-width:2}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;gap:18px;padding:12px max(4vw,14px);transition:background .3s,box-shadow .3s}
+.top.solid{background:rgba(6,20,48,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:700 21px "Barlow Condensed",sans-serif;flex:none}
+.brand svg{width:36px;height:36px}
+.brand small{display:block;font:500 11px Barlow,sans-serif;color:var(--mute);margin-top:-2px}
+.seg{position:relative;display:flex;margin-left:auto;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:4px}
+.seg .ind{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--grad);box-shadow:0 6px 20px rgba(46,107,183,.45)}
+.seg button{position:relative;z-index:1;border:0;background:none;color:var(--ink);font:600 15px Barlow,sans-serif;padding:0 18px;min-height:40px;border-radius:999px;cursor:pointer}
+.seg button:focus-visible,.btn:focus-visible,.tk:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.nlink{color:var(--mute);text-decoration:none;font-weight:600;font-size:15px;flex:none}
+.nlink:hover{color:var(--ink)}
+@media(max-width:820px){.nlink{display:none}.brand b{display:none}}
+@media(max-width:600px){.brand>span{display:none}.top{gap:10px}}
+@media(max-width:480px){.seg button{padding:0 12px;font-size:14px;min-height:38px}.brand svg{width:32px;height:32px}}
+</style>
+<nav class="top" id="nav">
+  <a class="brand" href="#top" aria-label="NCLEX Nepal home">
+    <svg viewBox="0 0 100 100" aria-hidden="true" class="logo"><path class="lg" fill="#65B650" d="M12 92V24C12 14 18 8 28 8h6l38 54v30H58L34 56v36z"/><path class="lb" fill="#2E6BB7" d="M88 6v72c0 8-6 14-14 14h-6L40 52V30l24 34V18c0-7 5-12 12-12z"/></svg>
+    <span><b>Nclex Nepal</b><small>Empowering healthcare professionals</small></span>
+  </a>
+  <div class="seg" role="tablist" aria-label="Choose pathway">
+    <span class="ind"></span>
+    <button role="tab" data-k="usa">USA</button>
+    <button role="tab" data-k="aus">Australia</button>
+    <button role="tab" data-k="uk">UK</button>
+  </div>
+  <a class="nlink" href="#why">Why NCLEX Nepal</a>
+</nav>
+
+<style>
+.hero{position:relative;min-height:100svh;min-height:max(100svh,760px);overflow:hidden;background:radial-gradient(120% 80% at 50% 55%,#0f2c63 0%,#081a3d 45%,var(--bg) 75%);display:flex;flex-direction:column}
+#globe{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 12% 22%,#fff8,transparent),radial-gradient(1px 1px at 72% 12%,#fff6,transparent),radial-gradient(1.5px 1.5px at 85% 40%,#fff7,transparent),radial-gradient(1px 1px at 30% 70%,#fff5,transparent),radial-gradient(1px 1px at 55% 30%,#fff5,transparent),radial-gradient(1.5px 1.5px at 8% 60%,#fff6,transparent),radial-gradient(1px 1px at 92% 78%,#fff6,transparent),radial-gradient(1px 1px at 44% 88%,#fff4,transparent);pointer-events:none}
+.shards{position:absolute;inset:0;pointer-events:none}
+.shards svg{position:absolute;height:100%;width:auto}
+.shards .sr{right:0}.shards .sl{left:0;transform:scaleX(-1);opacity:.55}
+.hero-in{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:110px max(5vw,16px) 34px;pointer-events:none}
+.h-copy{text-align:center;max-width:860px;margin:0 auto}
+.tag{display:inline-flex;gap:8px;align-items:center;font-weight:600;font-size:14px;color:#d8e8ff;background:rgba(255,255,255,.07);border:1px solid var(--line);padding:6px 14px;border-radius:999px}
+.tag i{color:var(--green2)}
+.hero h1{font-size:clamp(46px,8vw,104px);font-weight:800;margin-top:18px;line-height:.95;text-shadow:0 10px 50px rgba(0,0,0,.45)}
+.hero h1 .ln{display:block;overflow:hidden}.hero h1 .ln span{display:inline-block}
+.sub{color:#cbdaf3;font-size:clamp(16px,1.6vw,19px);margin:18px auto 0;max-width:60ch}
+.h-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1120px;margin:0 auto;width:100%;pointer-events:auto;perspective:1000px}
+.tk{position:relative;text-align:left;border:1px solid rgba(160,200,255,.22);background:linear-gradient(160deg,rgba(18,44,96,.72),rgba(8,24,58,.78));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:22px;padding:20px 20px 18px;color:var(--ink);cursor:pointer;font:inherit;transform-style:preserve-3d;overflow:hidden;transition:border-color .3s}
+.tk:hover,.tk.sel{border-color:rgba(143,214,115,.7)}
+.tk::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--grad);opacity:.0;transition:opacity .3s}
+.tk.sel::after,.tk:hover::after{opacity:1}
+.tk .row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--mute);font-weight:600}
+.tk .code{font:800 44px/1 "Barlow Condensed",sans-serif;margin:10px 0 2px;display:flex;align-items:center;gap:12px}
+.tk .code svg.lucide{width:26px;height:26px;color:var(--green2)}
+.tk .nm{font-weight:700;font-size:18px}
+.tk .rt{color:var(--mute);font-size:14px;margin-top:2px}
+.tk .perf{border-top:1px dashed rgba(160,200,255,.3);margin:14px -20px 12px;position:relative}
+.tk .perf::before,.tk .perf::after{content:"";position:absolute;top:-9px;width:18px;height:18px;border-radius:50%;background:#071839}
+.tk .perf::before{left:-9px}.tk .perf::after{right:-9px}
+.tk .ft{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.tk .ft b{font:700 22px "Barlow Condensed",sans-serif;white-space:nowrap}
+.tk .ft small{display:block;color:var(--mute);font-size:12px}
+.tk .go{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--grad)}
+.cue{text-align:center;color:var(--mute);font-size:13px;margin-top:14px}
+.glabel{position:absolute;z-index:1;left:0;top:0;pointer-events:none;font:600 12px Barlow,sans-serif;color:#fff;background:rgba(6,20,48,.75);border:1px solid var(--line);padding:3px 9px;border-radius:999px;white-space:nowrap;transition:opacity .25s}
+.glabel.k{border-color:rgba(143,214,115,.6)}
+@media(max-width:860px){.h-cards{grid-template-columns:1fr;gap:12px}.tk{padding:16px 18px}.tk .code{font-size:34px;margin:6px 0 0}.tk .perf{display:none}.tk .ft{margin-top:10px}.hero-in{padding-top:96px}.hero{min-height:auto}.h-copy{margin-bottom:46vh}}
+@media(max-width:860px) and (min-height:900px){.h-copy{margin-bottom:38vh}}
+</style>
+<header class="hero" id="top">
+  <div class="stars"></div>
+  <div class="shards" aria-hidden="true">
+    <svg class="sr" viewBox="0 0 300 1000" preserveAspectRatio="xMaxYMid slice"><defs><linearGradient id="sg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fb8e6" stop-opacity=".35"/><stop offset="1" stop-color="#2E6BB7" stop-opacity=".05"/></linearGradient><linearGradient id="sg2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E6BB7" stop-opacity=".5"/><stop offset="1" stop-color="#1b4f93" stop-opacity=".1"/></linearGradient></defs><polygon class="p1" points="120,0 300,0 300,520" fill="url(#sg2)"/><polygon class="p2" points="300,380 300,1000 60,1000" fill="url(#sg1)"/><polygon class="p3" points="200,0 260,0 300,1000 230,1000" fill="#65B650" fill-opacity=".07"/><line x1="40" y1="0" x2="300" y2="900" stroke="#3fb8e6" stroke-opacity=".25"/></svg>
+    <svg class="sl" viewBox="0 0 300 1000" preserveAspectRatio="xMaxYMid slice"><polygon points="300,600 300,1000 140,1000" fill="url(#sg1)"/><line x1="120" y1="1000" x2="300" y2="300" stroke="#65B650" stroke-opacity=".25"/></svg>
+  </div>
+  <canvas id="globe" aria-label="3D globe showing flight routes from Kathmandu to the USA, Australia and the UK" role="img"></canvas>
+  <div id="glabels"></div>
+  <div class="hero-in">
+    <div class="h-copy">
+      <span class="tag"><i data-lucide="plane-takeoff"></i>Nursing information tour · NCLEX · OET · OBA</span>
+      <h1><span class="ln"><span>Take your nursing</span></span><span class="ln"><span>career global</span></span></h1>
+      <p class="sub">Don't limit your nursing career to Nepal. Pick a destination to see every step, fee and timeline from Kathmandu to registration.</p>
+    </div>
+    <div>
+      <div class="h-cards">
+        <button class="tk" data-k="usa"><div class="row"><span>KTM → USA</span><span>Flight 01</span></div><div class="code">USA <i data-lucide="plane"></i></div><div class="nm">United States RN</div><div class="rt">NCLEX-RN · EB-3 green card</div><div class="perf"></div><div class="ft"><div><small>Listed exam &amp; board fees</small><b>$937 – $1,005</b></div><span class="go"><i data-lucide="arrow-right"></i></span></div></button>
+        <button class="tk" data-k="aus"><div class="row"><span>KTM → SYD</span><span>Flight 02</span></div><div class="code">AUS <i data-lucide="plane"></i></div><div class="nm">Australia RN</div><div class="rt">OBA · NCLEX-RN + OSCE · AHPRA</div><div class="perf"></div><div class="ft"><div><small>OSCE in Australia</small><b>AUD 4,000</b></div><span class="go"><i data-lucide="arrow-right"></i></span></div></button>
+        <button class="tk" data-k="uk"><div class="row"><span>KTM → LHR</span><span>Flight 03</span></div><div class="code">UK <i data-lucide="plane"></i></div><div class="nm">UK Registered Nurse</div><div class="rt">NMC · CBT + OSCE · Band 5</div><div class="perf"></div><div class="ft"><div><small>NMC route fees</small><b>£1,170</b></div><span class="go"><i data-lucide="arrow-right"></i></span></div></button>
+      </div>
+      <p class="cue">Choose a flight to start · or use the switch at the top</p>
+    </div>
+  </div>
+</header>
+
+<style>
+.flight{position:fixed;inset:0;z-index:80;pointer-events:none;opacity:0}
+.flight svg{width:100%;height:100%}
+.flight .pl{position:absolute;left:0;top:0;width:58px;height:58px;color:#fff;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5))}
+.flight .pl svg.lucide{width:58px;height:58px;stroke-width:1.6;fill:rgba(255,255,255,.95)}
+.flight .veil{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(14,38,84,.0),rgba(6,20,48,.55))}
+</style>
+<div class="flight" id="flight" aria-hidden="true"><div class="veil"></div><svg viewBox="0 0 1000 600" preserveAspectRatio="none"><path id="fpath" d="M-60,560 C260,520 420,160 1060,40" fill="none" stroke="url(#fg)" stroke-width="3" stroke-dasharray="10 12" vector-effect="non-scaling-stroke"/><defs><linearGradient id="fg"><stop offset="0" stop-color="#65B650"/><stop offset="1" stop-color="#5aa2ee"/></linearGradient></defs></svg><div class="pl"><i data-lucide="plane"></i></div></div>
+
+<main id="paths"></main>
+
+<style>
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:linear-gradient(140deg,rgba(101,182,80,.22),rgba(46,107,183,.3));color:#dff0ff;flex:none}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:900px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid3,.grid2{grid-template-columns:1fr}}
+.chk{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:9px}
+.chk li{display:flex;gap:10px;align-items:flex-start}
+.chk li svg.lucide{color:var(--green2);flex:none;margin-top:4px}
+.why{background:linear-gradient(180deg,var(--bg) 0%,#081b40 100%)}
+.help h3{display:flex;gap:12px;align-items:center}
+.prep{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:center;margin-top:60px}
+@media(max-width:900px){.prep{grid-template-columns:1fr}}
+.pl-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.pl-list div{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;font-weight:600}
+@media(max-width:520px){.pl-list{grid-template-columns:1fr}}
+.mock{border-radius:20px;border:1px solid rgba(160,200,255,.25);background:#f4f8ff;color:#152a52;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);transform:perspective(1200px) rotateY(-8deg) rotateX(4deg)}
+.mock .bar{display:flex;gap:6px;align-items:center;padding:10px 14px;background:#e3ebf8;font-size:12px;color:#5a6f95}
+.mock .bar i{width:10px;height:10px;border-radius:50%;background:#c5d2e8;display:inline-block}
+.mock .bd{display:grid;grid-template-columns:150px 1fr;min-height:300px}
+.mock nav{background:#fff;border-right:1px solid #e1e8f4;padding:14px 10px;font-size:13px;display:grid;gap:4px;align-content:start}
+.mock nav b{font:800 20px "Barlow Condensed",sans-serif;color:#2E6BB7;margin:0 6px 8px}
+.mock nav span{padding:7px 9px;border-radius:8px;color:#4a5f86}
+.mock nav span.on{background:#2E6BB7;color:#fff}
+.mock .mn{padding:16px;display:grid;gap:12px;align-content:start}
+.mock .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mock .tiles div{background:#fff;border:1px solid #e1e8f4;border-radius:10px;padding:8px;font-size:11px;color:#5a6f95}
+.mock .tiles div i{display:block;height:6px;border-radius:3px;margin-top:6px;background:var(--c);width:var(--w)}
+.mock .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mock .pane{background:#fff;border:1px solid #e1e8f4;border-radius:12px;padding:12px;font-size:12px;color:#5a6f95}
+.donut{--a:0;width:96px;height:96px;border-radius:50%;margin:10px auto 0;background:conic-gradient(#2E6BB7 0 calc(var(--a)*.42%),#65B650 0 calc(var(--a)*.7%),#f5c04a 0 calc(var(--a)*.85%),#ef6a6a 0 calc(var(--a)*1%),#e8eef8 0);-webkit-mask:radial-gradient(circle,transparent 52%,#000 53%);mask:radial-gradient(circle,transparent 52%,#000 53%)}
+.modes{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.modes span{display:flex;align-items:center;gap:6px;background:#eef3fb;border-radius:999px;padding:4px 10px;font-size:11px;color:#28467a}
+.modes span::before{content:"";width:22px;height:12px;border-radius:9px;background:#c8d4e8;box-shadow:inset 0 0 0 2px #c8d4e8}
+.modes span.on::before{background:#2E6BB7;box-shadow:inset 10px 0 0 2px #fff,inset 0 0 0 2px #2E6BB7}
+.bars{display:flex;align-items:flex-end;gap:6px;height:70px;margin-top:10px}
+.bars i{flex:1;background:linear-gradient(#5aa2ee,#2E6BB7);border-radius:4px 4px 0 0;height:var(--h)}
+@media(max-width:560px){.mock .bd{grid-template-columns:1fr}.mock nav{display:none}.mock{transform:none}}
+.sup{margin-top:60px}
+.sup .grid3 .card{display:flex;gap:14px;align-items:center;font-weight:600;padding:18px}
+.ukx{margin-top:60px;border-radius:24px;padding:clamp(22px,3vw,36px);background:linear-gradient(120deg,rgba(101,182,80,.16),rgba(46,107,183,.22));border:1px solid var(--line)}
+.ukx .grid2 .card{display:flex;gap:14px;background:rgba(6,20,48,.45)}
+.ukx h4{font-size:21px}
+.ukx p{color:var(--mute);font-size:15px;margin-top:4px}
+footer{background:#040e24;border-top:1px solid var(--line)}
+.ft-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px;align-items:start}
+@media(max-width:800px){.ft-grid{grid-template-columns:1fr}}
+.cta{border-radius:26px;padding:clamp(26px,4vw,48px);background:var(--grad);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-bottom:56px;position:relative;overflow:hidden}
+.cta h2{font-size:clamp(30px,4vw,46px);max-width:18ch}
+.cta p{color:#eef8ff;margin-top:10px;max-width:52ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:#fff;color:#0b2a5c;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.br{display:flex;gap:12px;align-items:flex-start;margin-top:12px}
+.br svg.lucide{color:var(--green2);margin-top:4px;flex:none}
+.cross{position:absolute;color:rgba(255,255,255,.18);font:800 70px/1 Barlow,sans-serif;pointer-events:none}
+</style>
+<section class="band why" id="why" data-ch="Your crew in Kathmandu">
+  <div class="wrap">
+    <h2 data-r>Why NCLEX Nepal: your journey, our guidance</h2>
+    <p class="lead" data-r>NCLEX Nepal Pvt. Ltd. is a nursing career guidance and training institute helping Nepali nurses reach international nursing opportunities, from the first eligibility check to the job abroad.</p>
+    <div class="grid3 help" style="margin-top:34px">
+      <div class="card" data-r><h3><span class="ico"><i data-lucide="graduation-cap"></i></span>Training &amp; preparation</h3><ul class="chk"><li><i data-lucide="circle-check"></i>NCLEX-RN preparation with expert instructors</li><li><i data-lucide="circle-check"></i>Study materials &amp; resources</li><li><i data-lucide="circle-check"></i>Nepclex.com, our own online testing platform</li><li><i data-lucide="circle-check"></i>Practice questions &amp; mock exams</li><li><i data-lucide="circle-check"></i>Performance tracking &amp; progress assessment</li><li><i data-lucide="circle-check"></i>IELTS / OET / PTE preparation</li></ul></div>
+      <div class="card" data-r><h3><span class="ico"><i data-lucide="file-check-2"></i></span>Registration &amp; processing</h3><ul class="chk"><li><i data-lucide="circle-check"></i>USA RN pathway</li><li><i data-lucide="circle-check"></i>Australia RN (OBA) pathway</li><li><i data-lucide="circle-check"></i>UK NMC registration</li><li><i data-lucide="circle-check"></i>Documentation guidance</li><li><i data-lucide="circle-check"></i>Licensing support</li></ul></div>
+      <div class="card" data-r><h3><span class="ico"><i data-lucide="briefcase"></i></span>Career &amp; placement</h3><ul class="chk"><li><i data-lucide="circle-check"></i>Job placement assistance</li><li><i data-lucide="circle-check"></i>Sponsorship guidance</li><li><i data-lucide="circle-check"></i>Visa information</li><li><i data-lucide="circle-check"></i>Career development support</li></ul></div>
+    </div>
+
+    <div class="prep">
+      <div>
+        <h2 data-r>Our prep methods</h2>
+        <div class="pl-list">
+          <div data-r><span class="ico"><i data-lucide="video"></i></span>Live online classes</div>
+          <div data-r><span class="ico"><i data-lucide="clock"></i></span>Everyday 2-hour classes for 4–5 months</div>
+          <div data-r><span class="ico"><i data-lucide="list-checks"></i></span>Weekly topic-wise mock exams</div>
+          <div data-r><span class="ico"><i data-lucide="repeat"></i></span>Unlimited recorded class access</div>
+          <div data-r><span class="ico"><i data-lucide="target"></i></span>Self-practice sessions until you're ready</div>
+          <div data-r><span class="ico"><i data-lucide="chart-line"></i></span>Individual learning dashboard</div>
+        </div>
+      </div>
+      <div data-r>
+        <div class="mock" id="mock" aria-label="Illustration of the Nepclex.com student dashboard">
+          <div class="bar"><i></i><i></i><i></i><span style="margin-left:8px">nepclex.com/dashboard</span></div>
+          <div class="bd">
+            <nav><b>Nepclex</b><span class="on">Dashboard</span><span>Previous tests</span><span>My notes</span><span>Class videos</span><span>Class notes</span><span>My processing</span></nav>
+            <div class="mn">
+              <div class="tiles"><div>All questions<i style="--c:#2E6BB7;--w:100%"></i></div><div>Attempted<i style="--c:#5aa2ee;--w:55%"></i></div><div>Correct<i style="--c:#65B650;--w:40%"></i></div><div>Omitted<i style="--c:#f5c04a;--w:20%"></i></div></div>
+              <div class="row2">
+                <div class="pane"><b style="color:#152a52">Subject statistics</b><div class="donut" id="donut"></div></div>
+                <div class="pane"><b style="color:#152a52">Create test</b><div class="modes"><span class="on">Learning</span><span>CAT exam</span><span>Timer</span></div><div class="bars"><i style="--h:40%"></i><i style="--h:55%"></i><i style="--h:48%"></i><i style="--h:66%"></i><i style="--h:72%"></i><i style="--h:84%"></i></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="fine">Illustration of Nepclex.com features: statistics, test modes, class videos and processing tracker.</p>
+      </div>
+    </div>
+
+    <div class="sup">
+      <h2 data-r>Other support</h2>
+      <div class="grid3" style="margin-top:26px">
+        <div class="card" data-r><span class="ico"><i data-lucide="user-round-check"></i></span>Assigned study mentor</div>
+        <div class="card" data-r><span class="ico"><i data-lucide="notebook-pen"></i></span>Revision classes</div>
+        <div class="card" data-r><span class="ico"><i data-lucide="trending-up"></i></span>Performance assessment &amp; confidence build-up</div>
+        <div class="card" data-r><span class="ico"><i data-lucide="calendar-check"></i></span>Exam date booking</div>
+        <div class="card" data-r><span class="ico"><i data-lucide="heart-handshake"></i></span>Personalised support system</div>
+        <div class="card" data-r><span class="ico"><i data-lucide="plane"></i></span>Travel arrangement for the exam in India</div>
+      </div>
+    </div>
+
+    <div class="ukx" data-r>
+      <h2 style="font-size:clamp(28px,3.4vw,40px)">Wherever you land, we stay with you</h2>
+      <div class="grid2" style="margin-top:22px">
+        <div class="card"><span class="ico"><i data-lucide="book-open"></i></span><div><h4>Free OET, IELTS or PTE preparation</h4><p>Classes and study materials to reach the English score you need.</p></div></div>
+        <div class="card"><span class="ico"><i data-lucide="building"></i></span><div><h4>Our own OSCE centre in London</h4><p>Hands-on OSCE training and support at our dedicated centre.</p></div></div>
+        <div class="card"><span class="ico"><i data-lucide="stethoscope"></i></span><div><h4>Prepare for NCLEX and move to the USA</h4><p>Structured classes, expert guidance and full support to pass NCLEX.</p></div></div>
+        <div class="card"><span class="ico"><i data-lucide="plane-landing"></i></span><div><h4>Transfer your licence to Australia</h4><p>Guidance to move your registration after gaining UK experience.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="band" data-ch="Take off">
+  <div class="wrap">
+    <div class="cta" data-r>
+      <span class="cross" style="right:6%;top:-10px">+</span><span class="cross" style="right:22%;bottom:-24px;font-size:110px">+</span>
+      <div><h2>Not sure which flight is yours?</h2><p>Bring your PCL, BN or BSc documents for a qualification-based pathway plan, with costs, timeline and a personalised recommendation.</p></div>
+      <a class="btn" href="#top">Compare pathways again <i data-lucide="arrow-up"></i></a>
+    </div>
+    <div class="ft-grid">
+      <div><a class="brand" href="#top"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#65B650" d="M12 92V24C12 14 18 8 28 8h6l38 54v30H58L34 56v36z"/><path fill="#2E6BB7" d="M88 6v72c0 8-6 14-14 14h-6L40 52V30l24 34V18c0-7 5-12 12-12z"/></svg><span>Nclex Nepal<small>Empowering healthcare professionals for a better future</small></span></a><p class="fine" style="max-width:46ch">Career counselling &amp; eligibility assessment · NCLEX-RN preparation · Australia RN (OBA) guidance · USA RN processing · UK NMC route · English test guidance · Job placement &amp; migration assistance.</p></div>
+      <div><h3>Branches</h3><div class="br"><i data-lucide="map-pin"></i><span>Putalisadak, Kathmandu</span></div><div class="br"><i data-lucide="map-pin"></i><span>Maharajgunj, Kathmandu</span></div></div>
+      <div><h3>Practice online</h3><div class="br"><i data-lucide="laptop"></i><span>Nepclex.com, our exclusive online testing platform</span></div><p class="fine">Fees and rules shown here are as presented in NCLEX Nepal information sessions and can change; confirm current figures with our counsellors before paying.</p></div>
+    </div>
+  </div>
+</footer>
+
+<style>
+/* pathway sections (rendered by script) */
+.phead{padding-top:clamp(90px,9vw,130px);background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);overflow:hidden}
+.ph-top{display:grid;grid-template-columns:1.2fr 1fr;gap:34px;align-items:end}
+@media(max-width:900px){.ph-top{grid-template-columns:1fr}}
+.ph-top h2{font-size:clamp(46px,7vw,92px);font-weight:800}
+.ph-top h2 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.from{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--green2);margin-bottom:12px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stats div{border-left:2px solid var(--green);padding:4px 0 4px 14px}
+.stats b{display:block;font:800 clamp(28px,3.4vw,40px)/1.05 "Barlow Condensed",sans-serif;white-space:nowrap}
+.stats span{color:var(--mute);font-size:14px;display:block;margin-top:4px}
+@media(max-width:520px){.stats{grid-template-columns:1fr}}
+.route{margin-top:44px;position:relative;height:120px}
+.route svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.route .end{position:absolute;bottom:0;font-weight:700;display:flex;flex-direction:column;gap:2px}
+.route .end small{color:var(--mute);font-weight:500;font-size:13px}
+.route .end.a{left:0}.route .end.b{right:0;text-align:right}
+.route .rp{position:absolute;left:0;top:0;width:34px;height:34px;color:#fff}
+.route .rp svg.lucide{width:34px;height:34px;fill:#fff;stroke-width:1.4}
+.whyg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:40px}
+.whyg .card{display:flex;gap:14px;align-items:center;padding:16px 18px;font-weight:600;transition:transform .3s,border-color .3s}
+.whyg .card:hover{transform:translateY(-4px);border-color:rgba(143,214,115,.5)}
+.journey{background:var(--bg2)}
+.tally{position:sticky;top:70px;z-index:20;margin:30px auto 10px;max-width:880px;display:grid;grid-template-columns:auto 1fr auto;gap:8px 18px;align-items:center;padding:12px 18px;border-radius:16px;background:rgba(8,26,62,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:0 18px 40px -20px rgba(0,0,0,.7)}
+.tally .ts{font-weight:600;color:var(--mute);white-space:nowrap}.tally .ts b{color:var(--ink);font-size:18px}
+.tally .tb{height:8px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+.tally .tb i{display:block;height:100%;width:0;background:var(--grad);border-radius:9px}
+.tally .sum{text-align:right;white-space:nowrap}.tally .sum small{display:block;color:var(--mute);font-size:12px}
+.tally .sum b{font:800 22px "Barlow Condensed",sans-serif}
+.tally .tt{grid-column:1/-1;font-size:13px;color:var(--mute);min-height:1.2em}
+@media(max-width:600px){.tally{grid-template-columns:1fr auto;top:64px}.tally .tb{grid-column:1/-1;grid-row:2}.tally .tt{display:none}}
+.jw{position:relative;margin-top:30px}
+.jw .road{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.r-base{stroke:rgba(255,255,255,.07);stroke-width:26;fill:none;stroke-linecap:round}
+.r-dash{stroke:rgba(255,255,255,.28);stroke-width:2;stroke-dasharray:10 14;fill:none}
+.r-prog{stroke:url(#rg);stroke-width:6;fill:none;stroke-linecap:round}
+.st{display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr);align-items:center;padding:30px 0;position:relative}
+.st .jn{grid-row:1;grid-column:2;justify-self:center;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:#0d2a5c;border:2px solid rgba(160,200,255,.35);position:relative;z-index:2;transition:background .4s,border-color .4s,box-shadow .4s}
+.st.l .jn{transform:translateX(-30px)}.st.r .jn{transform:translateX(30px)}
+.st .jn em{position:absolute;top:-8px;right:-8px;font:700 12px Barlow,sans-serif;font-style:normal;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:1px 7px}
+.st.on .jn{background:var(--grad);border-color:#fff;box-shadow:0 0 0 8px rgba(101,182,80,.15),0 10px 30px rgba(46,107,183,.5)}
+.st .card{grid-row:1;transition:border-color .4s,background .4s,transform .4s}
+.st.l .card{grid-column:1}.st.r .card{grid-column:3}
+.st.on .card{border-color:rgba(143,214,115,.55);background:rgba(101,182,80,.07)}
+.st h3{font-size:26px;margin:4px 0 8px}
+.st .n{font-size:13px;color:var(--green2);font-weight:700}
+.st p{color:#c6d5ef}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600;background:rgba(255,255,255,.06);border:1px solid var(--line);white-space:nowrap}
+.pill.f{background:rgba(101,182,80,.16);border-color:rgba(143,214,115,.45);color:#dff6d4}
+.pill.t{background:rgba(63,184,230,.12);border-color:rgba(63,184,230,.4);color:#d7f1ff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chips span{font-size:13px;padding:3px 10px;border-radius:8px;background:rgba(46,107,183,.25);color:#d8e8ff}
+.st.fin .card{background:linear-gradient(130deg,rgba(101,182,80,.2),rgba(46,107,183,.28));border-color:rgba(143,214,115,.6)}
+.nurse{position:absolute;left:0;top:0;width:66px;z-index:5;pointer-events:none}
+.nurse svg{width:66px;height:auto;display:block;overflow:visible}
+.nurse .lg1,.nurse .lg2,.nurse .ar1{transform-box:fill-box;transform-origin:50% 0}
+.nurse.walk .lg1{animation:stp .5s ease-in-out infinite alternate}
+.nurse.walk .lg2{animation:stp .5s ease-in-out infinite alternate-reverse}
+.nurse.walk .ar1{animation:arm .5s ease-in-out infinite alternate}
+.nurse.walk .bod{animation:bob .25s ease-in-out infinite alternate}
+@keyframes stp{from{transform:rotate(22deg)}to{transform:rotate(-22deg)}}
+@keyframes arm{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-1.5px)}}
+.nurse .flipw{transition:transform .25s}
+.nurse.up .flipw{transform:scaleX(-1)}
+.spark{position:absolute;font:800 20px/1 Barlow,sans-serif;color:var(--green2);pointer-events:none;z-index:6}
+@media(max-width:760px){.st{grid-template-columns:70px minmax(0,1fr)}.st .jn,.st.l .jn,.st.r .jn{grid-column:1;transform:none;width:52px;height:52px;font-size:22px}.st.l .card,.st.r .card{grid-column:2}.nurse,.nurse svg{width:50px}}
+.xsec{padding-top:clamp(60px,6vw,90px)}
+.xsec.alt{background:var(--bg2)}
+.flow{display:flex;align-items:stretch;gap:0;margin-top:34px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}
+.flow .fn{flex:1 0 150px;scroll-snap-align:start;position:relative;padding:18px 16px;background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-right:34px}
+.flow .fn:last-child{margin-right:0}
+.flow .fn::after{content:"";position:absolute;right:-30px;top:50%;width:26px;height:2px;background:linear-gradient(90deg,var(--green),var(--blue2))}
+.flow .fn:last-child::after{display:none}
+.flow .fn b{display:block;font:700 20px/1.1 "Barlow Condensed",sans-serif;margin-top:10px}
+.flow .fn small{display:block;color:var(--mute);font-size:13px;margin-top:6px}
+.flow .fn.hl{background:linear-gradient(130deg,rgba(101,182,80,.2),rgba(46,107,183,.28));border-color:rgba(143,214,115,.55)}
+.flow .fn.q{border-style:dashed;border-color:rgba(255,190,110,.5);background:rgba(255,190,110,.06)}
+.queue{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.queue i{width:12px;height:22px;border-radius:6px 6px 3px 3px;background:linear-gradient(#ffd9a0,#e8a35a);opacity:.8}
+.lanes{display:grid;gap:14px;margin-top:22px}
+.lane{display:grid;grid-template-columns:minmax(0,1fr) 2fr;gap:18px;align-items:center}
+.lane .tr{height:44px;border-radius:12px;background:rgba(255,255,255,.05);position:relative;overflow:hidden;border:1px solid var(--line)}
+.lane .tr i{position:absolute;inset:0 auto 0 0;width:0;background:var(--grad);display:flex;align-items:center;justify-content:flex-end;padding-right:12px;font-weight:700;font-size:14px;white-space:nowrap;font-style:normal}
+.lane .tr.slow i{background:linear-gradient(90deg,#2a5ea8,#3fb8e6)}
+.lane h4{font-size:20px}.lane p{color:var(--mute);font-size:14px}
+@media(max-width:700px){.lane{grid-template-columns:1fr;gap:8px}}
+.note{display:flex;gap:14px;align-items:flex-start;border-radius:16px;padding:18px;background:rgba(63,184,230,.09);border:1px solid rgba(63,184,230,.35);margin-top:18px}
+.note svg.lucide{color:var(--cyan);font-size:22px;flex:none;margin-top:2px}
+.note.w{background:rgba(255,138,122,.08);border-color:rgba(255,138,122,.4)}.note.w svg.lucide{color:var(--warn)}
+.big{font:800 clamp(40px,5vw,62px)/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.statc{display:flex;flex-direction:column;gap:8px}
+.statc p{color:#c6d5ef;font-size:15px}
+.statc .big.red{color:var(--warn)}
+.ring{display:grid;grid-template-columns:260px 1fr;gap:34px;align-items:center;margin-top:30px}
+@media(max-width:760px){.ring{grid-template-columns:1fr}}
+.ring svg{width:100%;max-width:260px;margin:0 auto;display:block}
+.ring ol{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:o}
+.ring li{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:600}
+.ring li b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#06142f;font-size:14px;flex:none}
+.fork{display:grid;gap:16px;margin-top:26px}
+.fk{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--panel);position:relative;overflow:hidden}
+.fk .nd{padding:8px 14px;border-radius:10px;background:rgba(255,255,255,.07);font-weight:700;white-space:nowrap}
+.fk .ar{color:var(--mute)}
+.fk .res{margin-left:auto;font-weight:700;display:flex;gap:8px;align-items:center}
+.fk.good{border-color:rgba(143,214,115,.6);background:rgba(101,182,80,.09)}.fk.good .res{color:var(--green2)}
+.fk.bad .res{color:var(--warn)}
+.fk .fp{position:absolute;left:0;bottom:6px;color:var(--green2);font-size:18px}
+.costs{display:grid;gap:8px;margin-top:14px}
+.costs div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:6px 0}
+.costs div b{white-space:nowrap}
+.costs .tot{border:0;font-size:20px;color:var(--warn)}
+.ladder{display:flex;align-items:flex-end;gap:10px;height:120px;margin-top:16px}
+.ladder div{flex:1;border-radius:10px 10px 4px 4px;background:var(--grad);display:flex;align-items:flex-start;justify-content:center;padding-top:8px;font-weight:700;height:var(--h);transform-origin:bottom}
+.unis{display:grid;gap:10px;margin-top:18px}
+.uni{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.uni b{font-weight:700}.uni small{color:var(--mute);font-size:13px;display:block}
+.uni .pr{font:700 20px "Barlow Condensed",sans-serif;white-space:nowrap;text-align:right}
+.uni .pr small{font:500 12px Barlow,sans-serif}
+.uni .bar{grid-column:1/-1;height:6px;border-radius:6px;background:rgba(255,255,255,.06);overflow:hidden}
+.uni .bar i{display:block;height:100%;width:var(--w);background:var(--grad);border-radius:6px;transform-origin:left}
+.foot{margin-top:14px;padding:12px 16px;border-radius:12px;background:#0b2350;border:1px solid var(--line);font-weight:600;font-size:15px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--grad);border-color:transparent}
+.tabs button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.banner{margin-top:22px;border-radius:16px;padding:18px 22px;background:var(--grad);font-weight:600;font-size:17px;display:flex;gap:14px;align-items:center}
+.banner svg.lucide{font-size:24px;flex:none}
+.then .fn{flex-basis:140px}
+.map{position:relative;margin-top:40px;aspect-ratio:2.25/1;border-radius:24px;overflow:hidden;background:radial-gradient(90% 120% at 50% 40%,#0f2a5e,#081a3e);border:1px solid var(--line)}
+.map canvas{position:absolute;inset:0;width:100%;height:100%}
+.map .mpl{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;color:#fff;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
+.map .mpl svg.lucide{width:34px;height:34px;fill:#fff;stroke-width:1.3}
+.map .ml{position:absolute;transform:translate(-50%,calc(-100% - 14px));background:rgba(6,20,48,.85);border:1px solid var(--line);border-radius:10px;padding:5px 10px;font-weight:700;font-size:14px;white-space:nowrap}
+.map .ml small{display:block;font-weight:500;color:var(--mute);font-size:12px}
+.map .ml.k{border-color:rgba(143,214,115,.6)}
+.map .mi{position:absolute;left:18px;bottom:16px;display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.map .mi b{color:var(--ink)}
+@media(max-width:600px){.pill{white-space:normal}.map{aspect-ratio:1.5/1}.map .ml{font-size:12px}.map .mi{display:none}}
+.chap{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#cfe0fb;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 4px;margin-bottom:14px}
+.chap b{background:var(--grad);border-radius:999px;padding:1px 10px;color:#fff;font-size:13px}
+#trav{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none;opacity:0}
+.rail{position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:45;display:none;flex-direction:column;gap:0;opacity:0;transition:opacity .4s}
+.rail.show{opacity:1}
+.rail .tk2{position:relative;width:2px;background:rgba(255,255,255,.12);margin-left:9px}
+.rail a{position:relative;display:flex;align-items:center;gap:10px;height:54px;text-decoration:none;color:var(--mute);font-size:13px;font-weight:600}
+.rail a i{width:20px;height:20px;border-radius:50%;border:2px solid rgba(160,200,255,.35);background:var(--bg);flex:none;transition:all .3s;font-style:normal}
+.rail a span{opacity:0;transform:translateX(-6px);transition:all .3s;white-space:nowrap;background:rgba(6,20,48,.85);border:1px solid var(--line);padding:2px 9px;border-radius:8px}
+.rail a.on i{background:var(--grad);border-color:#fff;box-shadow:0 0 0 5px rgba(101,182,80,.18)}
+.rail a.on span,.rail a:hover span{opacity:1;transform:none;color:var(--ink)}
+.rail a.done i{background:#2E6BB7;border-color:#5aa2ee}
+.rail .line{position:absolute;left:9px;top:27px;bottom:27px;width:2px;background:rgba(255,255,255,.1)}
+.rail .line b{position:absolute;inset:0 0 auto 0;height:0;background:var(--grad)}
+@media(min-width:1180px){.rail{display:flex}}
+</style>
+<canvas id="trav" aria-hidden="true"></canvas>
+<nav class="rail" id="rail" aria-label="Story chapters"></nav>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#65B650"/><stop offset="1" stop-color="#5aa2ee"/></linearGradient></defs></svg>
+
+<template id="nurseT"><svg viewBox="0 0 60 92" aria-hidden="true"><ellipse cx="30" cy="89" rx="15" ry="3" fill="rgba(0,0,0,.45)"/><g class="flipw"><g class="lg2"><rect x="31" y="60" width="7" height="25" rx="3.5" fill="#1d4a8a"/><ellipse cx="35" cy="86" rx="5.5" ry="3" fill="#f2f6ff"/></g><g class="lg1"><rect x="22" y="60" width="7" height="25" rx="3.5" fill="#245aa5"/><ellipse cx="25" cy="86" rx="5.5" ry="3" fill="#ffffff"/></g><g class="bod"><path d="M16 40c3-6 25-6 28 0l3 25H13z" fill="#2E6BB7"/><path d="M24 36l6 9 6-9" fill="none" stroke="#bfe0ff" stroke-width="2.4"/><rect x="33" y="48" width="8" height="5" rx="1" fill="#bfe0ff" opacity=".7"/><path d="M22 38c-1 8 2 13 8 13s9-5 8-13" fill="none" stroke="#dbe8f8" stroke-width="1.8"/><circle cx="30" cy="52" r="2.6" fill="#dbe8f8"/><g class="ar1"><rect x="10" y="40" width="7" height="20" rx="3.5" fill="#2E6BB7"/><circle cx="13.5" cy="61" r="3.4" fill="#c58b62"/></g><rect x="43" y="41" width="7" height="17" rx="3.5" fill="#2E6BB7" transform="rotate(-14 46 41)"/><rect x="42" y="50" width="12" height="15" rx="2" fill="#65B650"/><rect x="45" y="48" width="6" height="3" rx="1" fill="#e9f7e2"/><rect x="44.5" y="55" width="7" height="1.6" fill="#e9f7e2"/><rect x="44.5" y="59" width="5" height="1.6" fill="#e9f7e2"/><rect x="26.5" y="30" width="7" height="7" fill="#c58b62"/><circle cx="30" cy="22" r="11" fill="#c58b62"/><path d="M19 22c0-9 5-14 11-14s11 5 11 14c-2-5-6-7-11-7s-9 2-11 7z" fill="#2a1a14"/><circle cx="30" cy="9" r="5" fill="#2a1a14"/><path d="M21 13l2-6h14l2 6c-6-2-12-2-18 0z" fill="#fff"/><path d="M29 8.4h2v1.6h1.6v2H31v1.6h-2V12h-1.6v-2H29z" fill="#65B650"/><circle cx="26" cy="23" r="1.3" fill="#1d120d"/><circle cx="34" cy="23" r="1.3" fill="#1d120d"/><path d="M26.5 27.5c2 1.6 5 1.6 7 0" fill="none" stroke="#7a3d2a" stroke-width="1.3" stroke-linecap="round"/></g></g></svg></template>
+
+<script>
+/* first paint fallback: show hero labels' initial state */
+document.documentElement.classList.add('js');
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hasG=typeof gsap!=='undefined';
+if(hasG)gsap.registerPlugin(ScrollTrigger,MotionPathPlugin,ScrollToPlugin);
+const icons=()=>{try{lucide.createIcons({attrs:{'stroke-width':2}})}catch(e){}};
+const MASK="AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAfwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/P8/AGD//z8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8//+F/////3/5AAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPAH8H/+//////8HAAAAAAAAADSAAQAAAB8AAAAAAAAAAAAAAAAAAAAAAAAAAPD//wf4//////8BAACAdT8AAAAAAAAAAP4AAAAAAAAAAAAAAAAAAAAAAAB4+Jzn//D//////38AAACAewMAAAAAAAAAAAAfAAAAAAAAAAAAAAAAAAAAAIA4BHAyO0D8/////38AAAAAPAoAAAAAAAAAAAA4AAAAAAAAAAAAAAAAAAAAAFhAmPPVH4D//////z8AAAAAAAAAAAAA4AEAAAD8HwAAAAAAAAAAAAAAAAAAAAD/Az/fDwAA/P////8BAAAAAAAAAADABwAAwP//PwAA4FsAAAAAAAAAAAAAAAQMAAQQAAAA8P////8BAAAAAAAAAABwAAAA+P//FwAAAAAAAAAAAAAAAAAAAP8BxvMxfwAA8P///3cAAAAAAAAAAAAcAIDh//9/3IcLAAcAAAAAAAAAAAAAgN9/xy+8xwEA4P///zcAAAAAAAAAAAAGAJ7i//////8fAD4AAAAA/P///////zgB8J0DAPT/XwAAAOL////////////x/5CBAAAAAADghgD4////AADwTwAAAADwH/D4//8AwP7/fxEAAAAAANgHAAAAgN9/////////////DwAAAAD+//+Bvob/H9SBof8AwP7//w8AAAAAoP8PAAAAD9///////////////48//D8AAAAAAAD08Dcy/AP+fwAAAP//////FwAA/PyFAAECAAAAAAAAAAAAAAAA4P8AAAAAAACAABAQeA7wPwAA+P//////DwAA4A4AADAAAAAAAAAAAAAAAAAAAH4PAAAAAAAAAABg/gPAPwAA/v//////AQBg4AAAAAwAAAAAAAAAAAAAAAAADg8AAAAAAAAAAACo/wPmfwDw/y/A////AByADwAAAAAAAAAAAAAAAAAAAAAAwAD4///////////Pw/gHAP4PAMA/AACA//F//v////////////////////8fAAP4///////////BAGAHAP4HAAADAACw//z///////////////////////9/AID//////////38AQ4AJAPwDAAAAAAD8P/7/////////////////////f/5fAMD//////////z8AwA8AAPgDAAAAAAD+H/z/////////////////////Mf8BAID/7/z//////x8AwD8AAMAAAAAAAAT+P7z+//////////////////9/wG8AAAD8AwD//////x8AwD8IAAAAAAAAAAC+P2D///////////////////91cAAAAACACwD4/////38AwP8eAAAAAAAAgAGcH/T//////////////////wEAOAAAAACADgDw/////38AgP8/AAAAAAAA4AMAX/T//////////////////wAAfgAAAAAwAABA//////8PgP8/AAAAAAAAgAFwHv7/////////////////PwAAfwAAAAAAAABA//////8/gP//AAAAAAAAgAPwAv7/////////////////DwAAPwAAAIAAAAAA/P//////8///AwAAAAAAcAcgcv//////////////////HwAAHwAAAAAAAACA/P//////4///DwAAAAAAPA7o/////////////////////wEADwAAAAAAAAAA8f//////4///DwAAAAAAPD/+/////////////////////wUAAwAAAAAAAAAA8P//////////FwAAAAAAAB///////////////////////wUAAwAAAAAAAAAAkP//////////CAAAAAAAgMD//////////////////////wwAAAAAAAAAAAAAYP////////8xLAAAAAAAAPT//////////////////////wwAAAAAAAAAAAAAAP///////38PfAAAAAAAgP///////////////////////wQAAAAAAAAAAAAAAP3///////8HUAAAAAAAAPz/////////////////////fwQAAAAAAAAAAAAAAP////////+XAAAAAAAAAPz////3/B/+////////////PwgAAAAAAAAAAAAAAP////////9/AAAAAAAAAPj//f9j/A/+////////////HwAAAAAAAAAAAAAAAP////////8MAAAAAAAAAPj/+P8B/Mf/////////////DwQAAAAAAAAAAAAAAP///////z8AAAAAAAAAcPzH4/8B8I//////////////Bx4AAAAAAAAAAAAAAP///////x8AAAAAAAAA+H+gw/8AwA/+//////////9/AAQAAAAAAAAAAAAAAP///////x8AAAAAAAAA+D8Ajv/w4B/8//////////8/AAAAAAAAAAAAAAAAAP///////wMAAAAAAAAA+B8wuA/+/z/+/////////98fAAMAAAAAAAAAAAAAAP///////wMAAAAAAAAA+E8wEIf//x/+/////////2cOAAMAAAAAAAAAAAAAAP7//////wEAAAAAgAAA+A8AEM7//x/8/////////wMOAAMAAAAAAAAAAAAAAPz//////wAAAAAAAAAA+AcABoT//x/8/////////zcYgAEAAAAAAAAAAAAAAPz//////wAAAAAAAAAAQOB/AAA2/////////////x8Y8AEAAAAAAAAAAAAAAPj//////wAAAAAAAAAAQPh/AAAA/////////////w8c/AAAAAAAAAAAAAAAAPj/////fwAAAAAAAAAA4P8/AAAA/////////////w+EGwAAAAAAAAAAAAAAAMD/////HwAAAAAAAAAA8P9/AACA/////////////x/EAwAAAAAAAAAAAAAAAID/////BwAAAAAAAAAA+P//BweA/////////////x+AAAAAAAAAAAAAAAAAAID9////BwAAAAAAAAAA/P//D3/A/////////////x9AAAAAAAAAAAAAAAAAAAD5////BwAAAAAAAAAA/P//f////////////////x8AAAAAAAAAAAAAAAAAAAD2/x8CBgAAAAAAAAAA/P/////v/4///////////z8AAAAAAAAAAAAAAAAAAAD0/wcABgAAAAAAAAAA/v///////4///////////z8AAAAAAAAAAAAAAAAAAADu/wcADgAAAAAAAACA//////8//x/+/////////x8AAAAAAAAAAAAAAAAAAACY/wcADAAAAAAAAADA//////8//z/g/////////w8AAAAAAAAAAAAAAAAAAACQ/wcACAAAAAAAAADg//////9//j+Av////////w8AAAAAAAAAAAAAAAAAAAAQ/wMAAAAAAAAAAADg//////9//n8YgP///////yMAAAAAAAAAAAAAAAAAAABA/gMAAAAAAAAAAADw////////+P9/AP///////xEAAAAAAAAAAAAAAAAAAAAA/AMAPQAAAAAAAADw////////+P//APz/////PxAAAAAAAAAAAAAAAAAAAAAA+AMIYAAAAAAAAAD4////////+f9/AOz/B///BAAAAAAAAAAAAAAAAAAAAAAA/AccgAEAAAAAAADw////////8f9/AOD/B/5/BAAAAAAAAAAAAAAAAQAAAAAA+A8eADgAAAAAAADw////////4f8/AOD/Afw/BgAAAAAAAAAAAAAAAAAAAAAA8J8OAPwAAAAAAADw////////4/8fAOD/APw/AgAAAAAAAAAAAAAAAAAAAAAAgP8PAAAAAAAAAADw////////x/8HAOB/APh/ADAAAAAAAAAAAAAAAAAAAAAAAP4PAAAAAAAAAADw////////h/8BAOA/AMz/ADAAAAAAAAAAAAAAAAAAAAAAAID/AAAAAAAAAAD4////////j/8AAMAPAMD/ARAAAAAAAAAAAAAAAAAAAAAAAAD/AQAAAAAAAAD4////////nx8AAMAPAMD/ATAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAAAAAAD4////////vwcAAIAPAMD+AdAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAAAAD4////////fwACAIAPAID8AQABAAAAAAAAAAAAAAAAAAAAAADAAEgAAAAAAADg////////f0AAAAAPAID4AUADAAAAAAAAAAAAAAAAAAAAAADAAe8TAAAAAADg/////////34AAAAPAEBwAAgAAAAAAAAAAAAAAAAAAAAAAAAAE+9/AAAAAADA/////////38AAAAXAEAgAAQCAAAAAAAAAAAAAAAAAAAAAAAAz///AAAAAACA/////////z8AAAASAMAAAIADAAAAAAAAAAAAAAAAAAAAAAAAyP//AQAAAAAA/////////z8AAAAwAIAAAAAHAAAAAAAAAAAAAAAAAAAAAAAAgP//AwAAAAAA/n///////x8AAAAwAAADAAMDAAAAAAAAAAAAAAAAAAAAAAAAgP//fwAAAAAA/A/+/////x8AAAAAAAgHgAcAAAAAAAAAAAAAAAAAAAAAAAAAgP///wAAAAAAEADk/////w8AAAAAADAGwAcAAAAAAAAAAAAAAAAAAAAAAAAAgP///wEAAAAAAADA/////wcAAAAAAGAG4AEAAAAAAAAAAAAAAAAAAAAAAAAAwP///wEAAAAAAADA/////wMAAAAAAMAM+AMQAAAAAAAAAAAAAAAAAAAAAAAA4P///wMAAAAAAADA/////wAAAAAAAIAL/gMQAAAAAAAAAAAAAAAAAAAAAAAA8P///wEAAAAAAADg////fwAAAAAAAIAH/uMQAAAAAAAAAAAAAAAAAAAAAAAA8P///w8AAAAAAADg////PwAAAAAAAAAX/gNIAQAAAAAAAAAAAAAAAAAAAAAA+P//f3cAAAAAAADg////PwAAAAAAAAAO/DkIAwAAAAAAAAAAAAAAAAAAAAAA+P///3sAAAAAAADA////HwAAAAAAAAB+/DkA8AEAAAAAAAAAAAAAAAAAAAAA+P////8fAAAAAACA////DwAAAAAAAAA8gChE/g8AAAAAAAAAAAAAAAAAAAAA+P////8/AAAAAAAA////BwAAAAAAAAA4AAAA8B8AAAAAAAAAAAAAAAAAAAAA+P//////AQAAAAAA////BwAAAAAAAAAwAAgAxD8NAAAAAAAAAAAAAAAAAAAA8P//////AQAAAAAA////BwAAAAAAAADAAQAAhP+AAAAAAAAAAAAAAAAAAAAA8P//////AQAAAAAA/v//BwAAAAAAAACAHwCAwH8AAAAAAAAAAAAAAAAAAAAA4P//////AQAAAAAA/v//BwAAAAAAAAAAgN8EAMcAAAAAAAAAAAAAAAAAAAAAwP//////AAAAAAAA/v//DwAAAAAAAAAAAAgBAIAFAAAAAAAAAAAAAAAAAAAAwP//////AAAAAAAA/P//DwAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAgP////9/AAAAAAAA/P//DwAAAAAAAAAAAABAAQQgAAAAAAAAAAAAAAAAAAAAgP////8/AAAAAAAA/v//HyAAAAAAAAAAAACAHwQAAAAAgAAAAAAAAAAAAAAAAP////8fAAAAAAAA/v//HzAAAAAAAAAAAADADwwAAAAAAAAAAAAAAAAAAAAAAP////8fAAAAAAAA////HzAAAAAAAAAAAADMDxwAAAAAAAAAAAAAAAAAAAAAAP7///8fAAAAAAAA////HzwAAAAAAAAAAAD/Dx4AAAAAAAAAAAAAAAAA/P///wf+//8fAAAAAAAA////Dz8AAAAAAAAAAID/vx4AAAiAAAAAQAAAAAAAAAAAAOD///8fAAAAAAAA////Ax8AAAAAAAAAAMD//z4AAAAAAAAAAAAAAAAAAAAAAMD///8PAAAAAAAA////AR8AAAAAAAAAAMD//z8AAAAAAAAAAAAAAAAAAAAAAMD///8PAAAAAAAA/v9/AB8AAAAAAAAAAOD///8AAAAAAAAAAAAAAAAAAAAAAMD///8PAAAAAAAA/v9/AB8gAAAAAAAAAPz///8BAAEAAAAAAAAAAAAAAAAAAMD///8HAAAAAAAA/P9/gA8AAAAAAAAAgP////8BAAIAAAAAAAAAAAAAAAAAAMD///8DAAAAAAAA/P//gA8AAAAAAAAAwP////8DAAAAAAAAAAAAAAAAAAAAAMD//38AAAAAAAAA/P9/AA8AAAAAAAAAwP////8HAAAAAAAAAAAAAAAAAAAAAOD//x8AAAAAAAAA+P9/AAcAAAAAAAAA4P////8PAAAAAAAAAAAAAAAAAAAAAOD//wcAAAAAAAAA+P8fAAIAAAAAAAAAwP////8fAAAAAAAAAAAAAAAAAAAAAOD//wcAAAAAAAAA+P8fAAAAAAAAAAAA4P////8fAAAAAAAAAAAAAAAAAAAAAOD//w8AAAAAAAAA+P8fAAAAAAAAAAAAwP////8/AAAAAAAAAAAAAAAAAAAAAOD//wcAAAAAAAAA8P8PAAAAAAAAAAAAgP////8/AAAAAAAAAAAAAAAAAAAAAOD//wMAAAAAAAAA4P8HAAAAAAAAAAAAgP////8fAAAAAAAAAAAAAAAAAAAAAPD//wMAAAAAAAAA4P8HAAAAAAAAAAAAgP////8fAAAAAAAAAAAAAAAAAAAAAPD//wAAAAAAAAAAwP8DAAAAAAAAAAAAAP////8fAAAAAAAAAAAAAAAAAAAAAOD//wAAAAAAAAAAwP8BAAAAAAAAAAAAAP8D/P8PAAAAAAAAAAAAAAAAAAAAAPD/fQAAAAAAAAAAwH8AAAAAAAAAAAAAAP8A2P8HAAAAAAAAAAAAAAAAAAAAAPD/OwAAAAAAAAAAgAAAAAAAAAAAAAAAAAcA6P8HAAAAAAAAAAAAAAAAAAAAAPj/BwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwP8DAAACAAAAAAAAAAAAAAAAAPj/BwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8DAAAEAAAAAAAAAAAAAAAAAPz/BwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8DAAAIAAAAAAAAAAAAAAAAAPz/AwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGgAAAA4AAAAAAAAAAAAAAAAAPg/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAPw/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAPwHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAAAAALAAAAAAAAAAAAAAAAAPgPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAAAIADAAAAAAAAAAAAAAAAAPgHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAMABAAAAAAAAAAAAAAAAAPgHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAAAAAP4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgAAAAAAAAAAAAAAAAAAP4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAPwDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP0BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP4AAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHwAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANADAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAMAfAAAAAAB/eADGPwAAQAAAAAAAAAAAAAAAAAAAAIADAAAAAAAAAAAAAAAAAOT/AQCA/////////w8AAAAAAAAAAAAAAAAAAAAAAAAWAAAAAAAAAAAAAAAA4P///wP4//////////8HAAAAAAAAAAAAAAAAAAAAALgfAAAAAAAAAAAAAABg8P///wH/////////////DwAAAAAAAAAAAAAAAAAAAGA/AAAAAAAAAAA4fwL+/////+H/////////////XwAAAAAAAAAAAAAAAAAAAPg+AAAAAAAA9/f///////////j//////////////38AAAAAAAAAAAAAAA4AAHh+AAAAAAAA////////////f/7//////////////x8AAAAAAAAAIAAAAP9/WPp/AAAAAADw/////////////////////////////wcAAAAAAAAAEeA3AP////9/AAAAAAD8////////////////////////////fwEAAAAAAID///////////8PAAAAAID+////////////////////////////PwAAAAAAAP7//////////z8AAAAAgP//////////////////////////////fwAAAADAH////////////wMAAAAA/P///////////////////////////////xwAAAAA////////////fAABAPwA/////////////////////////////////wcAAAAe4P///////////zAAAPwBwP//////////////////////////////DwAAAAAAwP///////////wD8wB8A+P//////////////////////////////HwAAAAAG/v////////////8HAAD8////////////////////////////////HwAAAAAA+P////////////8f8P///////////////////////////////////wEAAPjr/////////////////////////////////////////////////////38AgP8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
+const KTM={lat:27.7,lon:85.3};
+const BIN=atob(MASK),land=(lat,lon)=>{let x=Math.floor(lon+180),y=Math.floor(90-lat);x=(x%360+360)%360;y=Math.min(179,Math.max(0,y));const i=y*360+x;return (BIN.charCodeAt(i>>3)>>(i&7))&1};
+
+/* ---------- data (from the NCLEX Nepal session decks) ---------- */
+const P={
+usa:{name:'USA',full:'United States',city:'United States',lat:38,lon:-97,route:'NCLEX-RN → EB-3',ch:['A nurse leaves Kathmandu','The NCLEX route','Landing the job','The green card','The smart strategy'],
+ tag:'More opportunities, higher earning potential and career growth. NCLEX-RN is your licence; an employer-sponsored EB-3 visa is your green card.',
+ stats:[['4','Boards of Nursing to choose from'],['1–1.5 yrs','To sit NCLEX after board approval'],['2–3 yrs','Typical EB-3 visa wait (retrogression)']],
+ why:[['wallet','Better earning potential'],['hospital','Work in world-class hospitals'],['id-card','Potential employer-sponsored green card'],['stethoscope','Strong career & specialisation'],['graduation-cap','Study further & advance'],['house','Build a future with your family'],['shield-plus','Benefits & health insurance'],['users','Eligible family can join you'],['globe','Internationally recognised career']],
+ jt:'From Kathmandu to US RN in six stops',
+ steps:[
+  {i:'file-check-2',t:'Credential evaluation',d:'Your nursing education is evaluated by CGFNS / TruMerit, or by J. Silny / ECE.',fee:{c:'$',a:485,b:485,l:'CGFNS / TruMerit $485'},tm:'2–3 months'},
+  {i:'landmark',t:'Board of Nursing application',d:'Choose any one Board of Nursing. Our processing team guides your college and NNC documents.',fee:{c:'$',a:75,b:143,l:'Texas $75 · New Mexico $100 · New York $143'},tm:'3–5 months processing',ch:['Texas','New York','Colorado','New Mexico']},
+  {i:'badge-check',t:'Board approval',d:'Once approved you have 1 to 1.5 years to give the exam, whenever you are ready.',tm:'1–1.5 months'},
+  {i:'monitor-check',t:'Pearson VUE registration',d:'Register for the NCLEX-RN exam with Pearson VUE.',fee:{c:'$',a:200,b:200,l:'Pearson VUE $200'}},
+  {i:'ticket',t:'ATT & exam booking',d:'Receive your Authorization to Test and book the nearest centre. From Nepal that is India, and our team helps with all of it.',fee:{c:'$',a:177,b:177,l:'ATT / exam book $177'}},
+  {i:'award',t:'Pass NCLEX: you are a US RN',d:'Now the job search and EB-3 green card process begin. Your hospital experience decides your speed.',fin:1}
+ ]},
+aus:{name:'Australia',full:'Australia',city:'Sydney',lat:-33.9,lon:151.2,route:'OBA: NCLEX-RN + OSCE',ch:['A nurse leaves Kathmandu','The OBA route','Understanding OBA','Visa, OSCE & sponsorship','The smart strategy'],
+ tag:'The Outcome-Based Assessment (OBA) pathway for internationally qualified nurses, assessed by AHPRA and NMBA: NCLEX-RN, then OSCE, then registration.',
+ stats:[['5','Parts of the OBA pathway'],['7.0','IELTS in each band, or equivalent'],['AUD 4,000','OSCE exam in Australia']],
+ why:[['wallet','Competitive nursing salary'],['trending-up','Strong demand for RNs'],['award','Excellent career growth'],['graduation-cap','Further study & specialisation'],['sun','High quality of life'],['baby','Family-friendly environment'],['shield-plus','Healthcare & employee benefits'],['handshake','Multicultural & safe society'],['briefcase','Skilled & sponsored opportunities'],['house','Long-term career & settlement']],
+ jt:'The OBA route, stop by stop',
+ steps:[
+  {i:'search',t:'AHPRA self-check',d:'Academic eligibility check. Eligible: BSc Nursing or Master of Nursing, or PCL + BN + MN. Only a 3-year bachelor? See GCAN below.',fee:{c:'AUD',a:410,b:410,l:'Self-check AUD 410'}},
+  {i:'layers',t:'Portfolio created',d:'AHPRA assesses your documents and creates your portfolio.',tm:'1–2 months'},
+  {i:'monitor-check',t:'NCLEX-RN (MCQ exam)',d:'Book whenever you are exam ready. Same NCLEX-RN as the USA route.',fee:{c:'$',a:397,b:397,l:'Pearson VUE $220 + ATT / exam book $177'},tm:'When you are ready'},
+  {i:'stethoscope',t:'OSCE in Australia',d:'Clinical exam in Australia. Travel on a dependent visa if eligible, or we help you apply for a Visitor Visa (subclass 600). Full OSCE training provided.',fee:{c:'AUD',a:4000,b:4000,l:'OSCE AUD 4,000'},tm:'1–3 months wait for a date'},
+  {i:'languages',t:'English requirement',d:'IELTS 7 in each band, or equivalent OET or PTE. Many nurses improve their score while waiting for OSCE.',tm:'Before registration'},
+  {i:'award',t:'AHPRA RN registration',d:'You are a registered nurse in Australia. Next: job placement and sponsorship support.',fee:{c:'AUD',a:300,b:400,l:'Registration AUD 300–400'},fin:1}
+ ]},
+uk:{name:'UK',full:'United Kingdom',city:'London',lat:51.5,lon:-0.13,route:'NMC: CBT + OSCE',ch:['A nurse leaves Kathmandu','The NMC route','The UK today','Study-to-work'],
+ tag:'One of the most preferred destinations for foreign nationals, with an established international recruitment system for healthcare professionals.',
+ stats:[['£1,170','NMC route fees, start to PIN'],['Band 5','Starting grade for a new RN'],['£2,200–2,500','Approx. per month']],
+ why:[['id-card','Internationally recognised registration'],['coins','Strong salary structure'],['hospital','Developed healthcare system (NHS)'],['trending-up','Career progression Band 5 → 6 → 7'],['briefcase','RNs are eligible for the Health & Care Worker visa'],['shield-check','No Immigration Health Surcharge for eligible workers'],['users','Bring eligible dependants'],['house','ILR possible after 5 years, subject to rules']],
+ jt:'The NMC route to UK RN',
+ steps:[
+  {i:'languages',t:'English test',d:'Take IELTS or OET to the NMC-required score. Free preparation with NCLEX Nepal.'},
+  {i:'file-text',t:'NMC application',d:'Open your application with the Nursing and Midwifery Council.',fee:{c:'£',a:140,b:140,l:'NMC £140'}},
+  {i:'monitor-check',t:'CBT exam',d:'Computer-based test of theory. Still your first step, but no longer a job guarantee.',fee:{c:'£',a:83,b:83,l:'CBT £83'}},
+  {i:'stamp',t:'Visa to the UK',d:'Skilled Worker visa with an employer sponsor, or the study-to-work route on a Student visa (see below).'},
+  {i:'stethoscope',t:'OSCE in the UK',d:'Practical clinical exam. Train at our own OSCE centre in London.',fee:{c:'£',a:794,b:794,l:'OSCE £794'}},
+  {i:'award',t:'NMC PIN: Registered Nurse',d:'You join the register and start as a Band 5 Registered Nurse.',fee:{c:'£',a:153,b:153,l:'NMC PIN £153'},fin:1}
+ ]}
+};
+const ORDER=['usa','aus','uk'];
+const money=(c,v)=>(c==='AUD'?'AUD ':c)+Math.round(v).toLocaleString('en-US');
+const range=(c,a,b)=>a===b?money(c,a):money(c,a)+'–'+Math.round(b).toLocaleString('en-US');
+
+/* ---------- extra sections ---------- */
+const flow=(arr,cls='')=>`<div class="flow ${cls}">${arr.map(x=>`<div class="fn ${x.c||''}" data-r><span class="ico"><i data-lucide="${x.i}"></i></span><b>${x.t}</b>${x.s?`<small>${x.s}</small>`:''}${x.q?'<div class="queue">'+'<i></i>'.repeat(9)+'</div>':''}</div>`).join('')}</div>`;
+
+const strategy=()=>`<section class="band xsec">
+<div class="wrap"><h2 data-r>One exam. Two countries. One smart decision.</h2>
+<p class="lead" data-r>NCLEX-RN is the same exam, same syllabus, same difficulty, and it is given only once. It is accepted for the United States and for Australia's OBA pathway. But you must choose the applying authority first, and the real difference comes after NCLEX.</p>
+<div class="fork">
+ <div class="fk good" data-r><span class="nd">Pass NCLEX (USA)</span><span class="ar">→</span><span class="nd">Keep &amp; renew US licence</span><span class="ar">→</span><span class="nd">Switch to Australia via OBA</span><span class="res"><i data-lucide="circle-check"></i>Both licences held together</span><span class="fp"><i data-lucide="plane"></i></span></div>
+ <div class="fk bad" data-r><span class="nd">Australia RN first</span><span class="ar">→</span><span class="nd">Switch to USA</span><span class="ar">→</span><span class="nd">Mostly Colorado BON only</span><span class="res"><i data-lucide="circle-x"></i>Australian registration usually cancelled</span></div>
+</div>
+<div class="grid2" style="margin-top:22px">
+ <div class="card" data-r><h3>Our suggestion: start with USA NCLEX first</h3><ul class="chk"><li><i data-lucide="circle-check"></i>USA → Australia makes a dual licence possible</li><li><i data-lucide="circle-check"></i>Your US RN licence stays active and renewable</li><li><i data-lucide="circle-check"></i>Use it to move to Australia through OBA</li><li><i data-lucide="circle-check"></i>Hold USA RN and Australia RN registration together</li></ul></div>
+ <div class="card" data-r><h3>Why not Australia first?</h3><p style="color:var(--mute);margin-top:6px">Switching later costs more and gives less flexibility:</p><div class="costs"><div><span>CGFNS</span><b>$610</b></div><div><span>BON fee</span><b>$200</b></div><div><span>Fingerprinting</span><b>$50</b></div><div class="tot"><span>Extra cost</span><b data-count="860" data-pre="$">$860</b></div></div></div>
+</div></div></section>`;
+
+const extraUSA=()=>`<section class="band xsec alt"><div class="wrap">
+<h2 data-r>Job placement: your experience is your speed</h2>
+<p class="lead" data-r>USA permanent residency comes through the EB-3 employer-sponsored visa. How fast you get a sponsor depends on where you work today.</p>
+<div class="lanes">
+ <div class="lane" data-r><div><h4>Working in a hospital</h4><p>100+ beds, bedside nursing</p></div><div class="tr"><i data-w="88">Interview in 2–3 weeks · fast sponsor · faster EB-3</i></div></div>
+ <div class="lane" data-r><div><h4>Not working in a hospital</h4><p>Nursing home, aged care or rehab</p></div><div class="tr slow"><i data-w="52">Job search 1–2 months</i></div></div>
+</div>
+<div class="note" data-r><i data-lucide="info"></i><div><b>PCL nurses:</b> PCL nursing documents are currently not evaluated through TruMerit (CGFNS) for this pathway. PCL nurses can apply through the New York State Board of Nursing, which conducts its own evaluation.</div></div>
+</div></section>
+<section class="band xsec"><div class="wrap">
+<h2 data-r>Green card: EB-3 visa processing</h2>
+<p class="lead" data-r>Your sponsor files the I-140. Your priority date then waits in line until a visa number is available.</p>
+${flow([{i:'building-2',t:'Sponsor',s:'US employer offers the job'},{i:'file-text',t:'I-140 filing',s:'Sets your priority date'},{i:'hourglass',t:'Retrogression',s:'2–3 years waiting line',c:'q',q:1},{i:'shield-check',t:'Visa screening certificate',s:'From TruMerit: verifies education, licence and English'},{i:'scroll-text',t:'DS-260 form'},{i:'landmark',t:'US Embassy interview'},{i:'plane-takeoff',t:'Visa: go to USA',c:'hl'}])}
+<div class="note w" data-r><i data-lucide="hourglass"></i><div><b>What is retrogression?</b> It is the waiting line between I-140 approval and visa issuance, because more nurses apply than there are green cards available.</div></div>
+</div></section>`;
+
+const extraAUS=()=>`<section class="band xsec alt"><div class="wrap">
+<h2 data-r>What is the OBA pathway?</h2>
+<p class="lead" data-r>Outcome-Based Assessment is designed for internationally qualified nurses and assessed by AHPRA and NMBA. Complete all five parts and you are eligible for RN registration in Australia.</p>
+<div class="ring"><svg viewBox="0 0 200 200" id="obaRing" data-r>${[0,1,2,3,4].map(k=>{const c=['#65B650','#4fae8a','#3fb8e6','#5aa2ee','#2E6BB7'][k];return `<circle cx="100" cy="100" r="78" fill="none" stroke="${c}" stroke-width="22" pathLength="100" stroke-dasharray="18.4 81.6" stroke-dashoffset="${-k*20}" transform="rotate(-90 100 100)" class="seg5"/>`}).join('')}<text x="100" y="96" text-anchor="middle" fill="#eef4ff" font-family="Barlow Condensed" font-weight="800" font-size="34">OBA</text><text x="100" y="120" text-anchor="middle" fill="#a7b9da" font-family="Barlow" font-size="13">AHPRA &amp; NMBA</text></svg>
+<ol>${['Academic eligibility check','AHPRA assessment','NCLEX-RN exam','OSCE exam','English test'].map((t,k)=>`<li data-r style="--c:${['#65B650','#4fae8a','#3fb8e6','#5aa2ee','#2E6BB7'][k]}"><b>${k+1}</b>${t}</li>`).join('')}</ol></div>
+</div></section>
+<section class="band xsec"><div class="wrap">
+<div class="grid2">
+ <div class="card" data-r><span class="ico"><i data-lucide="graduation-cap"></i></span><h3 style="margin-top:14px">Only a 3-year bachelor? GCAN</h3><p style="color:var(--mute);margin-top:6px">Graduate Certificate in Advanced Nursing from IHNA (Institute of Health and Nursing Australia).</p><div class="costs"><div><span>Duration</span><b>About 6 months</b></div><div><span>Mode</span><b>Online study</b></div><div><span>Assessment</span><b>Coursework, no final exam</b></div><div><span>Cost</span><b>AUD 8,000</b></div></div></div>
+ <div class="card" data-r><span class="ico"><i data-lucide="stamp"></i></span><h3 style="margin-top:14px">Visa options for OSCE</h3><ul class="chk"><li><i data-lucide="circle-check"></i>Dependent family member in Australia? You may enter on a dependent visa</li><li><i data-lucide="circle-check"></i>Otherwise we support your Visitor Visa (subclass 600)</li><li><i data-lucide="circle-check"></i>Full OSCE preparation and training in Australia</li><li><i data-lucide="circle-check"></i>Use the 1–3 month wait to prepare and lift your IELTS, PTE or OET</li></ul></div>
+</div>
+<h2 data-r style="margin-top:60px">After registration: sponsorship &amp; visa</h2>
+${flow([{i:'search',t:'Active job search',s:'Hospitals, aged care, agencies. We support, but self job-hunting is essential'},{i:'plane',t:'Visitor visa stay',s:'Usually up to 3 months. Does NOT allow work'},{i:'messages-square',t:'Interviews',s:'Attend interviews in person'},{i:'handshake',t:'Employer sponsorship',s:'Apply while you are there',c:'hl'},{i:'repeat',t:'Not confirmed yet?',s:'Return to Nepal. This is normal and common for Nepali nurses'}])}
+<div class="banner" data-r><i data-lucide="lightbulb"></i><span>Don't panic if a job isn't immediate. Be open to aged care and regional hospitals: sponsorship + experience = long-term success.</span></div>
+</div></section>`;
+
+const UNI={
+ top:{h:'BSc Nursing top-up',p:'From £11,500',s:'For nurses who already hold a nursing qualification · IELTS 6.0 (5.5 in each skill) to enter',max:19800,rows:[['University of Sunderland','London',11500,'£11,500'],['University of Lancashire','Preston',13250,'£13,250'],['University of Salford','Manchester',13420,'£13,420'],['University of the West of Scotland','Paisley · 2 years',13500,'£13,500'],['University of West London','Ealing · 18 months',19800,'£14,250 + £5,550']],f:'Top-up degrees do not give NMC registration: you still need CBT and OSCE.'},
+ bsc:{h:'3-year BSc Nursing',p:'£15,910 to £17,500 a year',s:'Register with the NMC through the course · IELTS 6.0 (5.5 in each skill) to enter',max:19800,rows:[['University of Worcester','Scholarship up to £3,000 a year',17200,'£17,200 <small>/yr</small>'],['Buckinghamshire New University','Scholarship up to £2,000 a year',15910,'£15,910 <small>/yr</small>'],['University of Salford','Scholarship up to £3,500 a year · Adult or Children & Young People',17500,'£16,500–17,500 <small>/yr</small>']],f:'Total over 3 years before scholarships: about £47,700 to £52,500.'},
+ msc:{h:'Master’s options',p:'£11,800 to £19,250',s:'Choose a nursing route or a healthcare management route',max:19800,rows:[['University of West London','MSc Nursing (Adult), pre-registration · scholarship up to £3,500',17250,'£17,250'],['University of Bedfordshire','MSc Adult Nursing · scholarship up to £5,000',17900,'£17,900'],['University of Lancashire','MSc Nursing · scholarship up to £5,000',19250,'£19,250'],['York St John University','MSc Global Healthcare Management · 5% early-payment discount · no NMC registration',11800,'£11,800'],['HSU','MSc Global Healthcare Management · scholarship up to £2,000 · no NMC registration',15000,'£15,000']],f:'West London is pre-registration; check the other two nursing MScs with the university. Management degrees do not lead to NMC registration: you would still need CBT and OSCE.'}
+};
+const uniHTML=k=>{const u=UNI[k];return `<h3 style="margin-top:22px">${u.h}: <span style="color:var(--green2)">${u.p}</span></h3><p style="color:var(--mute);margin-top:6px;font-size:15px">${u.s}</p><div class="unis">${u.rows.map(r=>`<div class="uni"><div><b>${r[0]}</b><small>${r[1]}</small></div><div class="pr">${r[3]}</div><div class="bar"><i style="--w:${(r[2]/u.max*100).toFixed(1)}%"></i></div></div>`).join('')}</div><div class="foot">${u.f}</div>`};
+
+const extraUK=()=>`<section class="band xsec alt"><div class="wrap">
+<h2 data-r>Career progression in the NHS</h2>
+<div class="grid2" style="margin-top:26px;align-items:end">
+ <div class="card" data-r><p style="color:var(--mute)">Start as a Band 5 Registered Nurse and grow through the bands.</p><div class="ladder" id="ladder"><div style="--h:45%">Band 5</div><div style="--h:70%">Band 6</div><div style="--h:100%">Band 7</div></div></div>
+ <div class="card" data-r><h3>What used to happen</h3><p style="color:var(--mute);margin-top:6px">The earlier pathway many nurses expected: after CBT, get UK sponsorship, travel, then complete OSCE.</p>${flow([{i:'monitor-check',t:'Pass NMC CBT'},{i:'handshake',t:'Get UK sponsorship'},{i:'stamp',t:'Work visa'},{i:'plane',t:'Travel to UK'},{i:'clipboard-check',t:'OSCE & NMC registration'}],'then')}</div>
+</div>
+<h2 data-r style="margin-top:60px">What is happening now?</h2>
+<p class="lead" data-r>UK sponsorship is more challenging for Nepali nurses.</p>
+<div class="grid2" style="margin-top:26px">
+ <div class="card statc" data-r><span class="big red" data-count="26.4" data-suf="%" data-dec="1">26.4%</span><b>Fewer overseas nurses are being taken on</b><p>Overseas nurses made up 26.4% of new NMC joiners in 2025–26, down from 39.1% the year before. India, the biggest source, fell 54.4% in a year.</p></div>
+ <div class="card statc" data-r><span class="big" style="color:var(--cyan)">NHS</span><b>Domestic recruitment comes first</b><p>The NHS Long Term Workforce Plan focuses on locally trained nurses. Many employers prefer local graduates, so sponsorship offers to overseas nurses are limited.</p></div>
+ <div class="card statc" data-r><span class="big red">10 yrs</span><b>Visa rules have tightened</b><p>The care-worker route closed to new overseas applicants (July 2025). Skilled Worker sponsorship now needs a degree-level role, with higher English requirements and settlement up to 10 years.</p></div>
+ <div class="card statc" data-r><span class="big red" data-count="43">43</span><b>Nepal-specific limits</b><p>Nepal is on the UK's amber list. Only 43 nurses were accepted in the pilot, though the long-term goal is 10,000. Beware of being cheated through unofficial routes.</p><div class="uni" style="padding:10px"><small>43 of 10,000 goal</small><div class="bar"><i style="--w:1.2%"></i></div></div></div>
+</div>
+<div class="note w" data-r><i data-lucide="lightbulb"></i><div><b>CBT is still your first step, but it is no longer a job guarantee.</b> Stay informed, plan smart, we're here to help.</div></div>
+</div></section>
+<section class="band xsec"><div class="wrap">
+<h2 data-r>New pathway to RN: study-to-work</h2>
+<p class="lead" data-r>A practical option for Nepali nurses to build their UK career, and it solves the sponsorship problem.</p>
+<div class="whyg">${[['school','No sponsor needed to arrive','Enter on a Student visa, not an employer’s Certificate of Sponsorship.'],['clock','Work part time during study','Up to 20 hours a week in term time in nursing roles.'],['graduation-cap','Work after your course','The Graduate Route: 2 years, or 18 months for applications from 1 January 2027.'],['hospital','You are already in the UK','Attend interviews in person, build NHS contacts, take your OSCE here.'],['trophy','A stronger candidate','UK study and placement experience helps you stand out.']].map(x=>`<div class="card" data-r style="flex-direction:column;align-items:flex-start"><span class="ico"><i data-lucide="${x[0]}"></i></span><b style="font-size:18px">${x[1]}</b><span style="color:var(--mute);font-weight:500;font-size:15px">${x[2]}</span></div>`).join('')}</div>
+<div class="banner" data-r><i data-lucide="target"></i><span>More cost, more control: you choose the route instead of waiting for a sponsor.</span></div>
+<h2 data-r style="margin-top:64px">Course fees</h2>
+<div class="tabs" role="tablist" id="uTabs"><button role="tab" aria-selected="true" data-u="top">BSc top-up</button><button role="tab" aria-selected="false" data-u="bsc">3-year BSc</button><button role="tab" aria-selected="false" data-u="msc">Master's</button></div>
+<div id="uPane">${uniHTML('top')}</div>
+<h2 data-r style="margin-top:64px">After the student visa</h2>
+<p class="lead" data-r>Multiple pathways to grow your global nursing career.</p>
+${flow([{i:'graduation-cap',t:'Apply for PSW (Graduate Route)',s:'Stay and work as an RN without sponsorship. 2 years, or 18 months from 1 Jan 2027'},{i:'handshake',t:'Seek UK sponsorship',s:'Skilled Worker – Health & Care, 3–5 years. 5 years + salary over £31,300 → apply for ILR'},{i:'plane-landing',t:'Transfer to Australia',s:'AHPRA Stream A after 1 year as an RN. No NCLEX or OSCE needed'},{i:'stethoscope',t:'NCLEX → USA',s:'Prepare while working in the UK, move when ready',c:'hl'}])}
+<div class="banner" data-r><i data-lucide="arrow-right"></i><span>One qualification, multiple opportunities: start in the UK, gain experience, and explore Australia or the USA.</span></div>
+</div></section>`;
+
+/* ---------- render a pathway ---------- */
+const root=$('#paths');
+let cur=null,ctx=null,jctx=null;
+function render(k){
+ const p=P[k];
+ const curs=[...new Set(p.steps.filter(s=>s.fee).map(s=>s.fee.c))];
+ const CH=p.ch;
+ root.innerHTML=`<section class="band phead" id="pathway" data-ch="${CH[0]}"><div class="wrap">
+ <div class="ph-top"><div><span class="chap" data-r><b>Chapter 1</b>${CH[0]}</span><h2 data-r><em>${p.full}</em> RN</h2><p class="lead" data-r>${p.tag}</p></div>
+ <div class="stats">${p.stats.map(s=>`<div data-r><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div></div>
+ <div class="map" id="map" data-r role="img" aria-label="Map of the flight route from Kathmandu to ${p.city}"><canvas></canvas><div class="ml k" id="mlA">Kathmandu<small>Nepal · start</small></div><div class="ml" id="mlB">${p.city}<small>${p.full} · registered nurse</small></div><div class="mpl"><i data-lucide="plane"></i></div><div class="mi"><span>From <b>Kathmandu</b></span><span>To <b>${p.full}</b></span><span>Route <b>${p.route}</b></span></div></div>
+ <h2 data-r style="margin-top:56px;font-size:clamp(28px,3.4vw,40px)">Why choose ${p.name} RN?</h2>
+ <div class="whyg">${p.why.map(w=>`<div class="card" data-r><span class="ico"><i data-lucide="${w[0]}"></i></span>${w[1]}</div>`).join('')}</div>
+ </div></section>
+ <section class="band journey" id="journey" data-ch="${CH[1]}"><div class="wrap">
+ <span class="chap" data-r><b>Chapter 2</b>${CH[1]}</span>
+ <h2 data-r>${p.jt}</h2><p class="lead" data-r>Scroll to walk the route. Fees add up as you pass each stop.</p>
+ <div class="tally" aria-live="polite"><div class="ts">Stop <b id="tS">0</b> of ${p.steps.length}</div><div class="tb"><i id="tB"></i></div><div class="sum"><small>Listed fees so far</small><b id="tF">${curs.map(c=>money(c,0)).join(' + ')}</b></div><div class="tt" id="tT">Start in Kathmandu</div></div>
+ <div class="jw" id="jw"><svg class="road"><path class="r-base"/><path class="r-dash"/><path class="r-prog"/></svg><div class="nurse" id="nurse"></div>
+ ${p.steps.map((s,n)=>`<div class="st ${n%2?'r':'l'} ${s.fin?'fin':''}"><div class="jn"><i data-lucide="${s.i}"></i><em>${n+1}</em></div><article class="card"><span class="n">Stop ${n+1}</span><h3>${s.t}</h3><p>${s.d}</p><div class="pills">${s.fee?`<span class="pill f"><i data-lucide="coins"></i>${s.fee.l}</span>`:''}${s.tm?`<span class="pill t"><i data-lucide="clock"></i>${s.tm}</span>`:''}</div>${s.ch?`<div class="chips">${s.ch.map(c=>`<span>${c}</span>`).join('')}</div>`:''}</article></div>`).join('')}
+ </div>
+ <p class="fine">Fees as presented in the NCLEX Nepal information session. Boards and providers change fees; confirm current figures before paying.</p>
+ </div></section>
+ ${k==='usa'?extraUSA()+strategy():k==='aus'?extraAUS()+strategy():extraUK()}`;
+ $$('.xsec',root).forEach((x,n)=>{const t=CH[n+2];if(!t)return;x.dataset.ch=t;const w=$('.wrap',x);w.insertAdjacentHTML('afterbegin',`<span class="chap" data-r><b>Chapter ${n+3}</b>${t}</span>`)});
+ $('#nurse').append($('#nurseT').content.cloneNode(true));
+ icons();
+ const ut=$('#uTabs');
+ if(ut)ut.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('button',ut).forEach(x=>x.setAttribute('aria-selected',x===b));$('#uPane').innerHTML=uniHTML(b.dataset.u);if(hasG)gsap.from('#uPane .uni',{opacity:0,y:16,stagger:.06,duration:.45});if(hasG)gsap.from('#uPane .bar i',{scaleX:0,duration:.9,ease:'power3.out',stagger:.06})});
+ if(!hasG)return;
+ ctx&&ctx.revert();
+ ctx=gsap.context(()=>animateSection(p,curs),root);
+ setupJourney(p,curs);
+ if(typeof buildRail==='function')buildRail();
+ ScrollTrigger.refresh();
+}
+
+function animateSection(p,curs){
+ const els=$$('[data-r]',root);
+ gsap.set(els,{opacity:0,y:34});
+ ScrollTrigger.batch(els,{start:'top 90%',once:true,onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:.8,ease:'power3.out',stagger:.07,overwrite:true})});
+ initMap(p);
+ counters(root);
+ $$('.lane .tr i',root).forEach(i=>gsap.to(i,{width:i.dataset.w+'%',duration:1.6,ease:'power3.out',scrollTrigger:{trigger:i,start:'top 85%'}}));
+ const fp=$('.fk.good .fp',root);if(fp)gsap.fromTo(fp,{x:-30},{x:()=>fp.parentElement.offsetWidth+30,duration:5,ease:'none',repeat:-1});
+ $$('.queue i',root).forEach((q,n)=>gsap.to(q,{y:-4,duration:.5,yoyo:true,repeat:-1,delay:n*.12,ease:'sine.inOut'}));
+ $$('.seg5',root).forEach((s,n)=>gsap.from(s,{strokeDasharray:'0 100',duration:1,delay:n*.18,ease:'power2.out',scrollTrigger:{trigger:'#obaRing',start:'top 80%'}}));
+ const ld=$('#ladder',root);if(ld)gsap.from($$('div',ld),{scaleY:0,duration:1,stagger:.18,ease:'back.out(1.6)',scrollTrigger:{trigger:ld,start:'top 85%'}});
+ $$('.uni .bar i',root).forEach(i=>gsap.from(i,{scaleX:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:i,start:'top 92%'}}));
+}
+
+if(hasG)ScrollTrigger.addEventListener('scrollEnd',()=>{const vb=innerHeight;$$('[data-r]').forEach(e=>{if(+getComputedStyle(e).opacity<.05&&e.getBoundingClientRect().top<vb)gsap.to(e,{opacity:1,y:0,duration:.5,overwrite:true})})});
+function counters(scope){
+ $$('[data-count]',scope).forEach(el=>{const to=+el.dataset.count,dec=+(el.dataset.dec||0),pre=el.dataset.pre||'',suf=el.dataset.suf||'',o={v:0};
+  ScrollTrigger.create({trigger:el,start:'top 88%',once:true,onEnter:()=>gsap.to(o,{v:to,duration:1.6,ease:'power2.out',onUpdate:()=>el.textContent=pre+o.v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec})+suf})});});
+}
+
+/* ---------- journey road + walking nurse ---------- */
+function setupJourney(p,curs){
+ jctx&&jctx.revert();
+ const jw=$('#jw');if(!jw)return;
+ const nodes=$$('.jn',jw),sts=$$('.st',jw),nurse=$('#nurse');
+ const r=jw.getBoundingClientRect();
+ const pts=nodes.map(n=>{const b=n.getBoundingClientRect();return[b.left-r.left+b.width/2,b.top-r.top+b.height/2]});
+ let d=`M${pts[0][0]},${pts[0][1]}`;
+ for(let n=1;n<pts.length;n++){const[a,b]=pts[n-1],[c,e]=pts[n],m=(e-b)/2;d+=` C${a},${b+m} ${c},${e-m} ${c},${e}`}
+ const svg=$('.road',jw);svg.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);
+ $$('path',svg).forEach(x=>x.setAttribute('d',d));
+ const prog=$('.r-prog',svg),L=prog.getTotalLength();
+ const state={};curs.forEach(c=>state[c]={a:0,b:0});
+ const tF=$('#tF'),tS=$('#tS'),tB=$('#tB'),tT=$('#tT');
+ const draw=()=>{tF.textContent=curs.map(c=>range(c,state[c].a,state[c].b)).join(' + ')};
+ let last=-1;
+ const setStop=k=>{ if(k===last)return;last=k;
+  sts.forEach((s,n)=>s.classList.toggle('on',n<=k));
+  tS.textContent=k+1;gsap.to(tB,{width:((k+1)/p.steps.length*100)+'%',duration:.5});
+  const s=p.steps[k];tT.textContent=k<0?'Start in Kathmandu':`${s.t}${s.tm?' · '+s.tm:''}`;
+  curs.forEach(c=>{let a=0,b=0;p.steps.slice(0,k+1).forEach(x=>{if(x.fee&&x.fee.c===c){a+=x.fee.a;b+=x.fee.b}});gsap.to(state[c],{a,b,duration:.7,ease:'power2.out',onUpdate:draw})});
+  if(s&&s.fin)burst(nodes[k]);
+ };
+ jctx=gsap.context(()=>{
+  gsap.set(prog,{strokeDasharray:L,strokeDashoffset:L});
+  let idle;
+  const tl=gsap.timeline({scrollTrigger:{trigger:nodes[0],start:'center 58%',endTrigger:nodes[nodes.length-1],end:'center 58%',scrub:RM?true:.7,
+   onUpdate:self=>{nurse.classList.add('walk');nurse.classList.toggle('up',self.direction<0);clearTimeout(idle);idle=setTimeout(()=>nurse.classList.remove('walk'),180);
+    const k=Math.round(self.progress*(nodes.length-1)-.35);setStop(Math.max(-1,Math.min(nodes.length-1,self.progress>=.999?nodes.length-1:k)));},
+   onLeaveBack:()=>setStop(-1)}});
+  tl.to(nurse,{motionPath:{path:$('.r-dash',svg),align:$('.r-dash',svg),alignOrigin:[.5,.93]},ease:'none',duration:1},0)
+    .to(prog,{strokeDashoffset:0,ease:'none',duration:1},0);
+  $$('.card',jw).forEach((c,n)=>gsap.from(c,{opacity:0,x:sts[n].classList.contains('l')&&innerWidth>760?-60:60,rotateY:innerWidth>760?(sts[n].classList.contains('l')?12:-12):0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:c,start:'top 85%'}}));
+ },jw);
+}
+function burst(el){
+ const jw=$('#jw'),r=jw.getBoundingClientRect(),b=el.getBoundingClientRect(),x=b.left-r.left+b.width/2,y=b.top-r.top+b.height/2;
+ for(let n=0;n<16;n++){const s=document.createElement('span');s.className='spark';s.textContent='+';s.style.left=x+'px';s.style.top=y+'px';s.style.color=n%2?'#8fd673':'#5aa2ee';jw.append(s);
+  const a=Math.PI*2*n/16,dist=80+Math.random()*70;
+  gsap.fromTo(s,{x:-6,y:-10,scale:.4,opacity:1},{x:Math.cos(a)*dist,y:Math.sin(a)*dist,scale:1.4,rotate:180,opacity:0,duration:1.2,ease:'power3.out',onComplete:()=>s.remove()});}
+}
+let rw=innerWidth,rt;
+addEventListener('resize',()=>{if(Math.abs(innerWidth-rw)<40)return;rw=innerWidth;clearTimeout(rt);rt=setTimeout(()=>{if(cur&&hasG){setupJourney(P[cur],[...new Set(P[cur].steps.filter(s=>s.fee).map(s=>s.fee.c))]);ScrollTrigger.refresh()}},250)});
+
+/* ---------- globe ---------- */
+const G=(()=>{
+ try{
+ if(typeof THREE==='undefined')return null;
+ const cv=$('#globe'),hero=$('#top');
+ const ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+ ren.setPixelRatio(Math.min(devicePixelRatio,2));
+ const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.1,100);
+ const tilt=new THREE.Group(),spin=new THREE.Group();tilt.add(spin);scene.add(tilt);
+ const DEG=Math.PI/180,R=1;
+ const v3=(lat,lon,r=R)=>{const ph=(90-lat)*DEG,th=(lon+180)*DEG;return new THREE.Vector3(-r*Math.sin(ph)*Math.cos(th),r*Math.cos(ph),r*Math.sin(ph)*Math.sin(th))};
+ spin.add(new THREE.Mesh(new THREE.SphereGeometry(R,64,64),new THREE.MeshBasicMaterial({color:0x0a2150})));
+ const atm=new THREE.Mesh(new THREE.SphereGeometry(R*1.16,64,64),new THREE.ShaderMaterial({transparent:true,side:THREE.BackSide,blending:THREE.AdditiveBlending,depthWrite:false,
+  vertexShader:'varying vec3 n;void main(){n=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:'varying vec3 n;void main(){float i=pow(.72-dot(n,vec3(0,0,1.)),3.);vec3 c=mix(vec3(.4,.71,.31),vec3(.25,.6,1.),.55+.45*n.y);gl_FragColor=vec4(c,1.)*i*1.05;}'}));
+ tilt.add(atm);
+ const inner=new THREE.Mesh(new THREE.SphereGeometry(R*1.002,64,64),new THREE.ShaderMaterial({transparent:true,depthWrite:false,
+  vertexShader:'varying vec3 n;void main(){n=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:'varying vec3 n;void main(){float f=pow(1.-dot(n,vec3(0,0,1.)),2.5);gl_FragColor=vec4(vec3(.24,.62,.95),f*.55);}'}));
+ tilt.add(inner);
+ /* land dots */
+ const N=innerWidth<700?22000:34000,pos=[],col=[],cg=new THREE.Color(0x65B650),cb=new THREE.Color(0x3d86d8),cc=new THREE.Color();
+ for(let n=0;n<N;n++){const y=1-(n/(N-1))*2,lat=Math.asin(y)/DEG,lon=((n*137.508)%360)-180;if(lat<-58||!land(lat,lon))continue;const p=v3(lat,lon,R*1.004);pos.push(p.x,p.y,p.z);
+  const t=.5+.5*Math.sin(lon*DEG*1.6+lat*DEG*2.4+.6);cc.copy(cg).lerp(cb,t);col.push(cc.r,cc.g,cc.b)}
+ const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));dg.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+ const dc=document.createElement('canvas');dc.width=dc.height=32;const dx=dc.getContext('2d');dx.beginPath();dx.arc(16,16,14,0,7);dx.fillStyle='#fff';dx.fill();
+ spin.add(new THREE.Points(dg,new THREE.PointsMaterial({size:innerWidth<700?.022:.017,vertexColors:true,map:new THREE.CanvasTexture(dc),transparent:true,alphaTest:.4})));
+ /* markers, arcs, planes */
+ const mk=(lat,lon,color)=>{const g=new THREE.Group(),p=v3(lat,lon,R*1.006);g.position.copy(p);g.lookAt(p.clone().multiplyScalar(2));
+  g.add(new THREE.Mesh(new THREE.CircleGeometry(.018,24),new THREE.MeshBasicMaterial({color})));
+  const ring=new THREE.Mesh(new THREE.RingGeometry(.026,.034,40),new THREE.MeshBasicMaterial({color,transparent:true,side:THREE.DoubleSide}));g.add(ring);g.userData.ring=ring;spin.add(g);return g};
+ const home=mk(KTM.lat,KTM.lon,0x8fd673);
+ const planeMesh=()=>{const g=new THREE.Group(),m=new THREE.MeshBasicMaterial({color:0xffffff});
+  const f=new THREE.Mesh(new THREE.CylinderGeometry(.006,.009,.075,10),m);f.rotation.x=Math.PI/2;g.add(f);
+  const nose=new THREE.Mesh(new THREE.ConeGeometry(.006,.016,10),m);nose.rotation.x=Math.PI/2;nose.position.z=.045;g.add(nose);
+  const w=new THREE.Mesh(new THREE.BoxGeometry(.085,.003,.022),m);w.position.z=.004;g.add(w);
+  const t=new THREE.Mesh(new THREE.BoxGeometry(.034,.003,.012),m);t.position.z=-.032;g.add(t);
+  const fin=new THREE.Mesh(new THREE.BoxGeometry(.003,.016,.012),m);fin.position.set(0,.008,-.032);g.add(fin);g.scale.setScalar(1.15);return g};
+ const routes={};
+ ORDER.forEach((k,n)=>{const p=P[k],a=v3(KTM.lat,KTM.lon,R*1.006),b=v3(p.lat,p.lon,R*1.006),dist=a.distanceTo(b),alt=R+.18+dist*.32;
+  const c1=a.clone().lerp(b,.25).normalize().multiplyScalar(alt),c2=a.clone().lerp(b,.75).normalize().multiplyScalar(alt);
+  const curve=new THREE.CubicBezierCurve3(a,c1,c2,b);
+  const geo=new THREE.TubeGeometry(curve,160,.0045,8,false);
+  const mat=new THREE.MeshBasicMaterial({color:n===1?0x8fd673:0x5aa2ee,transparent:true,opacity:.85});
+  const tube=new THREE.Mesh(geo,mat);spin.add(tube);geo.setDrawRange(0,0);
+  const pl=planeMesh();spin.add(pl);
+  routes[k]={curve,geo,mat,tube,pl,mk:mk(p.lat,p.lon,0x5aa2ee),t:Math.random(),draw:{v:0},count:geo.index.count};
+  if(hasG)gsap.to(routes[k].draw,{v:1,duration:RM?0:2.2,delay:.6+n*.35,ease:'power2.inOut'});else routes[k].draw.v=1;
+ });
+ /* labels */
+ const lw=$('#glabels'),labels=[[home,'Kathmandu','k'],...ORDER.map(k=>[routes[k].mk,P[k].name,''])].map(([o,t,c])=>{const e=document.createElement('div');e.className='glabel '+c;e.textContent=t;lw.append(e);return{o,e}});
+ let focus=null,mx=0,my=0;const tmp=new THREE.Vector3(),camDir=new THREE.Vector3();
+ const size=()=>{const w=hero.clientWidth,h=hero.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;
+  const mob=w<860;cam.position.set(0,mob?-.05:-.1,mob?(w<480?6.4:5.6):(h/w>.62?5.8:5.1));cam.updateProjectionMatrix();
+  cam.setViewOffset(w,h,0,mob?-h*.08:-h*.07,w,h);};
+ size();addEventListener('resize',size);
+ spin.rotation.y=-(60+90)*DEG;tilt.rotation.x=22*DEG;
+ addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+ let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:0}).observe(hero);
+ const clock=new THREE.Clock();
+ const loop=()=>{requestAnimationFrame(loop);if(!vis)return;const dt=Math.min(clock.getDelta(),.05),T=clock.elapsedTime;
+  if(!focus)spin.rotation.y+=dt*(RM?.02:.07);
+  tilt.rotation.z+=((-mx*.12)-tilt.rotation.z)*.04;
+  [home,...ORDER.map(k=>routes[k].mk)].forEach((m,n)=>{const s=1+((T*.7+n*.3)%1)*1.8;m.userData.ring.scale.setScalar(s);m.userData.ring.material.opacity=1-((T*.7+n*.3)%1)});
+  ORDER.forEach(k=>{const r=routes[k],on=!focus||focus===k;
+   r.geo.setDrawRange(0,Math.floor(r.count*r.draw.v));
+   r.mat.opacity+=((on?.9:.18)-r.mat.opacity)*.08;
+   r.t=(r.t+dt*(focus===k?.16:.08))%1;const tt=Math.min(r.t,r.draw.v);
+   const p=r.curve.getPointAt(tt),q=r.curve.getPointAt(Math.min(tt+.01,1));
+   r.pl.position.copy(p);r.pl.up.copy(p).normalize();if(tt<.99)r.pl.lookAt(q);r.pl.visible=r.draw.v>.05&&on;});
+  ren.render(scene,cam);
+  cam.getWorldDirection(camDir);const w=hero.clientWidth,h=hero.clientHeight;
+  labels.forEach(({o,e})=>{o.getWorldPosition(tmp);const nrm=tmp.clone().normalize(),facing=nrm.dot(cam.position.clone().sub(tmp).normalize());tmp.project(cam);
+   e.style.transform=`translate(${(tmp.x*.5+.5)*w}px,${(-tmp.y*.5+.5)*h - 30}px) translate(-50%,0)`;e.style.opacity=facing>.15?1:0;});
+ };
+ loop();
+ return{focus(k){focus=k;if(!hasG)return;const p=P[k];
+   const a=v3(KTM.lat,KTM.lon),b=v3(p.lat,p.lon),m=a.add(b).normalize(),lat=Math.asin(m.y)/DEG,lon=Math.atan2(m.z,-m.x)/DEG-180;
+   let ty=-(lon+90)*DEG;const c=spin.rotation.y;ty=c+((((ty-c+Math.PI)%(2*Math.PI))+2*Math.PI)%(2*Math.PI))-Math.PI;
+   gsap.to(spin.rotation,{y:ty,duration:RM?0:1.8,ease:'power3.inOut'});gsap.to(tilt.rotation,{x:Math.max(-30,Math.min(40,lat))*DEG*.8,duration:RM?0:1.8,ease:'power3.inOut'});
+   routes[k].t=0;}};
+ }catch(e){console.warn('globe off',e);return null}
+})();
+
+
+/* ---------- dotted route map ---------- */
+let mapRO=null;
+function initMap(p){
+ const box=$('#map');if(!box)return;const cv=$('canvas',box),cx=cv.getContext('2d'),pl=$('.mpl',box),A=$('#mlA'),B=$('#mlB');
+ const LAT0=78,LAT1=-58,anim={t:0,d:0};let W=0,H=0,dots=null;
+ const proj=(lat,lon)=>[(lon+180)/360*W,(LAT0-lat)/(LAT0-LAT1)*H];
+ const build=()=>{const dpr=Math.min(devicePixelRatio,2);W=box.clientWidth;H=box.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  const step=W<600?3:2;dots=[];for(let lat=LAT0;lat>LAT1;lat-=step)for(let lon=-180;lon<180;lon+=step)if(land(lat,lon))dots.push(proj(lat,lon));};
+ const a=()=>proj(KTM.lat,KTM.lon),b=()=>proj(p.lat,p.lon);
+ const ctrl=()=>{const[x0,y0]=a(),[x1,y1]=b();return[(x0+x1)/2,Math.min(y0,y1)-Math.abs(x1-x0)*.28-H*.06]};
+ const bz=(t)=>{const[x0,y0]=a(),[x1,y1]=b(),[qx,qy]=ctrl(),u=1-t;return[u*u*x0+2*u*t*qx+t*t*x1,u*u*y0+2*u*t*qy+t*t*y1]};
+ const draw=()=>{if(!dots)return;cx.clearRect(0,0,W,H);const r=W<600?1.1:1.35;
+  for(const[x,y]of dots){const t=x/W;cx.fillStyle=`rgba(${Math.round(101+(70-101)*t)},${Math.round(182+(140-182)*t)},${Math.round(80+(220-80)*t)},.55)`;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()}
+  const[x0,y0]=a(),[x1,y1]=b(),[qx,qy]=ctrl();
+  cx.setLineDash([6,8]);cx.strokeStyle='rgba(255,255,255,.22)';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(x0,y0);cx.quadraticCurveTo(qx,qy,x1,y1);cx.stroke();cx.setLineDash([]);
+  const g=cx.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'#8fd673');g.addColorStop(1,'#5aa2ee');cx.strokeStyle=g;cx.lineWidth=3.5;cx.lineCap='round';cx.beginPath();cx.moveTo(x0,y0);
+  for(let i=1;i<=60;i++){const t=i/60*anim.d;const[x,y]=bz(t);cx.lineTo(x,y)}cx.stroke();
+  [[x0,y0,'#8fd673'],[x1,y1,'#5aa2ee']].forEach(([x,y,c],n)=>{const pulse=(anim.t*3+n*.5)%1;cx.strokeStyle=c;cx.globalAlpha=1-pulse;cx.lineWidth=2;cx.beginPath();cx.arc(x,y,6+pulse*18,0,7);cx.stroke();cx.globalAlpha=1;cx.fillStyle=c;cx.beginPath();cx.arc(x,y,6,0,7);cx.fill();cx.fillStyle='#fff';cx.beginPath();cx.arc(x,y,2.4,0,7);cx.fill()});
+  const t=Math.min(anim.t,anim.d),[px,py]=bz(t),[qx2,qy2]=bz(Math.min(t+.01,1));
+  pl.style.transform=`translate(${px}px,${py}px) rotate(${Math.atan2(qy2-py,qx2-px)*180/Math.PI+45}deg)`;pl.style.opacity=anim.d>.02?1:0;
+  const tf=x=>`translate(${x<W*.28?'-12%':x>W*.72?'-88%':'-50%'},calc(-100% - 14px))`;A.style.left=x0+'px';A.style.top=y0+'px';A.style.transform=tf(x0);B.style.left=x1+'px';B.style.top=y1+'px';B.style.transform=tf(x1);};
+ build();draw();
+ mapRO&&mapRO.disconnect();mapRO=new ResizeObserver(()=>{build();draw()});mapRO.observe(box);
+ gsap.to(anim,{d:1,duration:RM?0:2.4,ease:'power2.inOut',onUpdate:draw,scrollTrigger:{trigger:box,start:'top 80%'}});
+ gsap.to(anim,{t:1,duration:RM?0:5,ease:'none',repeat:-1,onUpdate:draw});
+}
+
+/* ---------- story traveler: a 3D airliner flies header → footer ---------- */
+const TR=(()=>{try{
+ if(typeof THREE==='undefined'||!hasG)return null;
+ const cv=$('#trav'),ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));
+ const scene=new THREE.Scene();let W=innerWidth,H=innerHeight;
+ const cam=new THREE.OrthographicCamera(-W/2,W/2,H/2,-H/2,-2000,2000);
+ scene.add(new THREE.HemisphereLight(0xcfe6ff,0x1a3a2a,1.0));const dl=new THREE.DirectionalLight(0xffffff,1.1);dl.position.set(-300,500,600);scene.add(dl);
+ const rim=new THREE.DirectionalLight(0x8fd673,.6);rim.position.set(400,-200,-300);scene.add(rim);
+ const white=new THREE.MeshStandardMaterial({color:0xf4f8ff,roughness:.35,metalness:.15}),blue=new THREE.MeshStandardMaterial({color:0x2E6BB7,roughness:.4,metalness:.2}),green=new THREE.MeshStandardMaterial({color:0x65B650,roughness:.4}),glass=new THREE.MeshStandardMaterial({color:0x10264f,roughness:.1,metalness:.6});
+ const plane=new THREE.Group(),body=new THREE.Group();plane.add(body);
+ /* fuselage: lathe along y then rotate to x */
+ const prof=[[0,-60],[5,-57],[9,-50],[11,-38],[11.5,20],[10,36],[7,48],[3,56],[0,58]].map(([r,y])=>new THREE.Vector2(r,y));
+ const fus=new THREE.Mesh(new THREE.LatheGeometry(prof,28),white);fus.rotation.z=-Math.PI/2;body.add(fus);
+ const stripe=new THREE.Mesh(new THREE.CylinderGeometry(11.7,11.7,62,28,1,true,Math.PI*.15,Math.PI*.7),green);stripe.rotation.z=-Math.PI/2;stripe.position.x=-4;body.add(stripe);
+ const cock=new THREE.Mesh(new THREE.SphereGeometry(6,16,10,0,Math.PI*2,0,Math.PI/2.4),glass);cock.rotation.z=-Math.PI/2.6;cock.position.set(-50,4,0);cock.scale.set(1.1,.7,1.1);body.add(cock);
+ for(let i=0;i<9;i++){const w=new THREE.Mesh(new THREE.SphereGeometry(1.4,8,6),glass);w.position.set(-34+i*8,4,11.2);body.add(w);const w2=w.clone();w2.position.z=-11.2;body.add(w2)}
+ const wingS=new THREE.Shape();wingS.moveTo(0,0);wingS.lineTo(-14,62);wingS.lineTo(-24,64);wingS.lineTo(-30,0);wingS.lineTo(0,0);
+ const wg=new THREE.ExtrudeGeometry(wingS,{depth:2.4,bevelEnabled:true,bevelSize:.8,bevelThickness:.8,bevelSegments:2});
+ const wR=new THREE.Mesh(wg,white);wR.rotation.x=Math.PI/2;wR.position.set(8,-2,0);body.add(wR);
+ const wL=new THREE.Mesh(wg,white);wL.rotation.x=-Math.PI/2;wL.position.set(8,-4.4,0);body.add(wL);
+ [[1,26],[-1,26]].forEach(([s,z])=>{const e=new THREE.Mesh(new THREE.CylinderGeometry(4.2,3.6,16,16),blue);e.rotation.z=Math.PI/2;e.position.set(-8,-7,s*z);body.add(e);const ring=new THREE.Mesh(new THREE.TorusGeometry(4,.8,8,16),white);ring.rotation.y=Math.PI/2;ring.position.set(-16,-7,s*z);body.add(ring)});
+ const tS=new THREE.Shape();tS.moveTo(0,0);tS.lineTo(-10,28);tS.lineTo(-20,28);tS.lineTo(-22,0);
+ const fin=new THREE.Mesh(new THREE.ExtrudeGeometry(tS,{depth:1.6,bevelEnabled:false}),blue);fin.position.set(56,8,-.8);body.add(fin);
+ const hS=new THREE.Shape();hS.moveTo(0,0);hS.lineTo(-7,22);hS.lineTo(-14,22);hS.lineTo(-16,0);
+ const hg=new THREE.ExtrudeGeometry(hS,{depth:1.4,bevelEnabled:false});
+ const hR=new THREE.Mesh(hg,blue);hR.rotation.x=Math.PI/2;hR.position.set(56,4,0);body.add(hR);const hL=new THREE.Mesh(hg,blue);hL.rotation.x=-Math.PI/2;hL.position.set(56,2.6,0);body.add(hL);
+ body.rotation.y=Math.PI; /* nose to +x */
+ scene.add(plane);
+ /* contrail */
+ const TN=46,tp=new Float32Array(TN*3),tc=new Float32Array(TN*3),tg=new THREE.BufferGeometry();tg.setAttribute('position',new THREE.BufferAttribute(tp,3));tg.setAttribute('color',new THREE.BufferAttribute(tc,3));
+ const trail=new THREE.Points(tg,new THREE.PointsMaterial({size:7,vertexColors:true,transparent:true,opacity:.75,depthWrite:false,map:(()=>{const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d'),g=x.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,'#fff');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,32,32);return new THREE.CanvasTexture(c)})()}));
+ scene.add(trail);const hist=[];
+ const size=()=>{W=innerWidth;H=innerHeight;ren.setSize(W,H,false);cam.left=-W/2;cam.right=W/2;cam.top=H/2;cam.bottom=-H/2;cam.updateProjectionMatrix();plane.scale.setScalar(W<700?.48:W<1200?.62:.72)};
+ size();addEventListener('resize',size);
+ let x=0,y=0,yaw=0,face=1,prevP=0,vel=0,show=0;const clock=new THREE.Clock();
+ const target=p=>{const A=W<700?W*.34:W/2-70;return[A*Math.sin(p*Math.PI*2*3.2-Math.PI/2),H*(.12-.16*Math.sin(p*Math.PI*2*4.6))]};
+ const loop=()=>{requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.05),T=clock.elapsedTime;
+  const max=document.documentElement.scrollHeight-innerHeight,p=max>0?scrollY/max:0;
+  const [tx,ty]=target(p);const dx=tx-x;x+=dx*.08;y+=((ty+Math.sin(T*1.6)*6)-y)*.08;
+  vel+=((p-prevP)/Math.max(dt,.001)-vel)*.1;prevP=p;
+  if(Math.abs(dx)>2)face=dx>0?1:-1;
+  yaw+=((face>0?0:Math.PI)-yaw)*.07;
+  plane.position.set(x,y,0);
+  plane.rotation.set(.32+Math.sin(T)*.03,yaw,0);
+  body.rotation.x=Math.max(-.9,Math.min(.9,-dx*.012*face))+Math.sin(T*1.3)*.04;
+  body.rotation.z=Math.max(-.35,Math.min(.35,(ty-y)*.004));
+  /* trail behind the tail */
+  const tail=new THREE.Vector3(-58*plane.scale.x*(Math.cos(yaw)),0,0).add(plane.position);hist.unshift(tail.x,tail.y,-50);hist.length=Math.min(hist.length,TN*3);
+  for(let i=0;i<TN;i++){const k=i*3;tp[k]=hist[k]??tail.x;tp[k+1]=hist[k+1]??tail.y;tp[k+2]=-50;const f=1-i/TN;tc[k]=.4+.5*f;tc[k+1]=.7+.2*f;tc[k+2]=.9;}
+  tg.attributes.position.needsUpdate=true;tg.attributes.color.needsUpdate=true;trail.material.opacity=.7*show;
+  const want=scrollY>innerHeight*.55?1:0;show+=(want-show)*.08;cv.style.opacity=show.toFixed(3);
+  if(show>.01)ren.render(scene,cam);
+ };
+ loop();return{}
+}catch(e){console.warn('traveler off',e);return null}})();
+
+/* ---------- chapter rail ---------- */
+let railST=[];
+function buildRail(){
+ const rail=$('#rail');railST.forEach(s=>s.kill());railST=[];
+ const secs=$$('[data-ch]');rail.innerHTML='<div class="line"><b></b></div>'+secs.map((s,n)=>`<a href="#" data-n="${n}"><i></i><span>${n+1} · ${s.dataset.ch}</span></a>`).join('');
+ const links=$$('a',rail),bar=$('.line b',rail);
+ links.forEach((a,n)=>a.addEventListener('click',e=>{e.preventDefault();gsap.to(window,{scrollTo:{y:secs[n],offsetY:70},duration:RM?0:1,ease:'power3.inOut'})}));
+ if(!hasG)return;
+ secs.forEach((s,n)=>railST.push(ScrollTrigger.create({trigger:s,start:'top 55%',end:'bottom 55%',onToggle:self=>{if(self.isActive){links.forEach((a,m)=>{a.classList.toggle('on',m===n);a.classList.toggle('done',m<n)});bar.style.height=(n/(secs.length-1)*100)+'%'}}})));
+ railST.push(ScrollTrigger.create({trigger:'#paths',start:'top 60%',endTrigger:'footer',end:'bottom bottom',onToggle:self=>rail.classList.toggle('show',self.isActive)}));
+}
+
+/* ---------- selection ---------- */
+const seg=$('.seg'),ind=$('.ind',seg);
+const moveInd=k=>{const b=$(`button[data-k="${k}"]`,seg);if(!b)return;$$('button',seg).forEach(x=>x.setAttribute('aria-selected',x===b));
+ if(hasG)gsap.to(ind,{x:b.offsetLeft-4,width:b.offsetWidth,duration:.5,ease:'power3.out'});else{ind.style.width=b.offsetWidth+'px';ind.style.transform=`translateX(${b.offsetLeft-4}px)`}};
+function choose(k,{scroll=false,instant=false}={}){
+ if(!P[k])k='usa';
+ $$('.tk').forEach(t=>t.classList.toggle('sel',t.dataset.k===k));moveInd(k);G&&G.focus(k);
+ try{history.replaceState(null,'','#'+k)}catch(e){}
+ const go=()=>{if(scroll&&hasG)gsap.to(window,{scrollTo:{y:'#pathway',offsetY:0},duration:RM?0:1.1,ease:'power3.inOut'});else if(scroll)$('#pathway').scrollIntoView()};
+ if(k===cur){go();return}
+ cur=k;
+ if(instant||!hasG||RM){render(k);go();return}
+ const fl=$('#flight'),pl=$('.pl',fl),fp=$('#fpath',fl),len=1600;
+ gsap.timeline()
+  .set(fl,{opacity:1}).set(fp,{strokeDashoffset:len,attr:{'stroke-dasharray':'10 12'}})
+  .fromTo('.veil',{opacity:0},{opacity:1,duration:.35})
+  .to(pl,{motionPath:{path:fp,align:fp,alignOrigin:[.5,.5],autoRotate:45},duration:1.15,ease:'power2.inOut'},0)
+  .add(()=>{render(k);go()},.55)
+  .to(fl,{opacity:0,duration:.35},1.05);
+}
+$$('.tk').forEach(t=>{t.addEventListener('click',()=>choose(t.dataset.k,{scroll:true}));
+ if(hasG&&matchMedia('(hover:hover)').matches){const rx=gsap.quickTo(t,'rotationX',{duration:.5}),ry=gsap.quickTo(t,'rotationY',{duration:.5});
+  t.addEventListener('pointermove',e=>{const b=t.getBoundingClientRect();ry(((e.clientX-b.left)/b.width-.5)*14);rx(-((e.clientY-b.top)/b.height-.5)*12)});
+  t.addEventListener('pointerleave',()=>{rx(0);ry(0)})}});
+seg.addEventListener('click',e=>{const b=e.target.closest('button');if(b)choose(b.dataset.k,{scroll:scrollY>innerHeight*.6})});
+seg.addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const i=ORDER.indexOf(cur),n=ORDER[(i+(e.key==='ArrowRight'?1:2))%3];choose(n);$(`button[data-k="${n}"]`,seg).focus()});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(P[h]&&h!==cur)choose(h,{scroll:true})});
+
+/* ---------- static page motion ---------- */
+icons();
+const nav=$('#nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
+const h0=location.hash.slice(1);
+choose(P[h0]?h0:'usa',{instant:true});
+if(hasG){
+ const tl=gsap.timeline({defaults:{ease:'power4.out'}});
+ tl.from('.logo path',{scale:0,transformOrigin:'50% 50%',stagger:.12,duration:.8,ease:'back.out(2)'})
+   .from('.tag',{y:20,opacity:0,duration:.7},.1)
+   .from('.hero h1 .ln span',{yPercent:110,duration:1.1,stagger:.12},.2)
+   .from('.sub',{y:20,opacity:0,duration:.8},.5)
+   .from('.tk',{y:80,opacity:0,rotationX:-25,duration:1.1,stagger:.12},.6)
+   .from('.cue',{opacity:0,duration:.6},1.2);
+ gsap.to('#globe',{yPercent:18,scale:.9,opacity:.35,ease:'none',scrollTrigger:{trigger:'#top',start:'top top',end:'bottom top',scrub:true}});
+ gsap.to('.shards .sr',{yPercent:-12,ease:'none',scrollTrigger:{trigger:'#top',start:'top top',end:'bottom top',scrub:true}});
+ const why=$$('#why [data-r], footer [data-r]');gsap.set(why,{opacity:0,y:34});
+ ScrollTrigger.batch(why,{start:'top 90%',once:true,onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:.8,ease:'power3.out',stagger:.07})});
+ const dn=$('#donut'),o={a:0};ScrollTrigger.create({trigger:'#mock',start:'top 80%',once:true,onEnter:()=>gsap.to(o,{a:100,duration:1.6,ease:'power2.out',onUpdate:()=>dn.style.setProperty('--a',o.a)})});
+ gsap.from('#mock .bars i',{scaleY:0,transformOrigin:'bottom',stagger:.08,duration:.8,ease:'back.out(1.5)',scrollTrigger:{trigger:'#mock',start:'top 80%'}});
+ gsap.to('.cross',{rotate:90,duration:6,repeat:-1,ease:'none'});
+ document.fonts&&document.fonts.ready.then(()=>{moveInd(cur);if(cur){setupJourney(P[cur],[...new Set(P[cur].steps.filter(s=>s.fee).map(s=>s.fee.c))]);ScrollTrigger.refresh()}});
+}else{$('#donut').style.setProperty('--a',100)}
+}
+</script>
+</body>
+</html>
